@@ -4,7 +4,7 @@
 
 A daily browser game: every day, one country to cut into two pieces of equal area, with a single straight line.
 
-**Play:** https://yourusername.github.io/coupe-le-pays/
+**Play:** https://tomttk.github.io/cut-the-country/
 
 ## How it works
 
@@ -33,6 +33,7 @@ Only one cut counts per day. Every player gets the same country, and a new one a
   - Broken bits disappear 2.5 seconds after breaking, fading and shrinking in the last 0.6 seconds. Picking one up pauses its countdown, which restarts when you let go. Whole pieces fade after 6 seconds without moving.
 - **Mouse**: two clicks, or a drag from one side to the other. Esc or right-click cancels before the second click.
 - **Touch**: tap two points (or swipe across). The line then waits: drag a point to adjust it, drag elsewhere on the map to move the whole line, or use two fingers to move both points at once. The cut only happens when you tap "Cut here". This button only appears on phones and tablets.
+- **Seasons and holidays**: the page changes through the year. Each season has its own drifting particles and a small ornament on the map (snow and a snow cap in winter, blossom in spring, butterflies and a corner sun in summer, falling leaves in autumn), and holidays take over on their dates (see below). The round badge next to the title shows the current decoration and turns it on or off.
 - **Country flag** next to the country name, drawn in the page so it also shows on Windows.
 - **Sound**, generated in the browser: a propeller plane crossing the map and paper tearing on every cut, a short tune that depends on your rating (brass and timpani for a perfect cut, a rolling boulder for a miss), and thuds, whooshes and cracks when you throw the pieces. The speaker button or the M key mutes it.
 - **Accessibility**: menus work with the keyboard, medals are told apart by shape and name as well as colour, and animations are reduced when the system asks for it.
@@ -44,6 +45,24 @@ The game exists in three visual styles that share the same code:
 - **Adventure** (this repository): an antique chart taped to a leather desk, with compass roses, rhumb lines, the real meridians and parallels of the day's country, engraved water lines along the coast, a red dashed route, luggage tags for the results and a field notebook for the help.
 - **Workshop**: paper cut-outs on a green cutting mat.
 - **Pixel**: pixel art in the colours of the day's country, with small crowds waving its flag.
+
+## Seasons and holidays
+
+| Decoration | When | What you see |
+|------------|------|--------------|
+| Winter | December to February | Snowflakes, snow on top of the map |
+| Spring | March to May | Falling petals, a blossom branch |
+| Summer | June to August | Butterflies, warm motes, a sun in the corner |
+| Autumn | September to November | Falling leaves, a few on the map |
+| Holiday season | 18 to 30 December | Snow, sparkles, a string of lights |
+| New Year | 31 December to 2 January | Confetti, fireworks, streamers |
+| Lunar New Year | 7 days from the date of the year | Blossom, gold sparkles, red lanterns |
+| Valentine's Day | 13 and 14 February | Rising hearts, a heart-shaped wax seal |
+| April Fools' Day | 1 April | Paper fish swimming by, one taped to the map |
+| World Music Day | 21 June | Rising notes, a stave across the map |
+| Halloween | 24 to 31 October | Bats, embers, pumpkins, a cobweb |
+
+Seasons are reversed in the southern hemisphere, guessed from the time zone. Decorations follow each visual style: pixelated in Pixel, aged ink colours in Adventure. They stay still when the system asks for reduced motion. To preview one, add `?decor=` and its name to the address, for example `?decor=halloween` (names: winter, spring, summer, autumn, winterfest, newyear, lunar, valentine, aprilfools, musicday, halloween), or `?decor=off` to hide them.
 
 ## Languages
 

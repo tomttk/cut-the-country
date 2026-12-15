@@ -330,6 +330,25 @@
   html[data-theme="adventure"] .stats{border-top:2px solid var(--ink)}
   html[data-theme="adventure"] .stat b{font-family:var(--display);font-weight:400;font-variation-settings:normal;font-size:27px}
   html[data-theme="adventure"] .bar > i{background:repeating-linear-gradient(90deg,var(--route) 0 7px,rgba(163,36,27,.55) 7px 9px);border-radius:0}
+  /* ---------- seasons and holidays ---------- */
+  #decor{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+  html[data-theme="pixel"] #decor{image-rendering:pixelated}
+  .wrap{position:relative;z-index:1}
+  header{position:relative}
+  .season{position:absolute;top:0;right:0}
+  header > div{padding-right:50px}
+  .season svg,.season canvas{width:24px;height:24px;display:block}
+  html[data-theme="pixel"] .season canvas{image-rendering:pixelated}
+  .season[aria-pressed="false"] > *{opacity:.45;filter:grayscale(1)}
+  .season[aria-pressed="false"]::after{content:"";position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-45deg);opacity:.8}
+  .stage .ornament{position:absolute;inset:0;pointer-events:none;z-index:3}
+  .ornament svg,.ornament canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  html[data-theme="pixel"] .ornament canvas{image-rendering:pixelated}
+  .ornament .bulb{animation:bulb 1.6s steps(1) infinite}
+  @keyframes bulb{50%{opacity:.3}}
+  .ornament .lantern{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+  @media (prefers-reduced-motion: reduce){.ornament .bulb,.ornament .lantern{animation:none}}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
   }
@@ -342,6 +361,7 @@
       <h1 class="title" id="title"><span class="t t1" aria-hidden="true"></span><span class="t t2" aria-hidden="true"></span></h1>
       <p class="lede" data-i18n="lede"></p>
     </div>
+    <button class="round season" id="seasonBtn" type="button" hidden></button>
   </header>
 
   <nav class="modes">
@@ -692,6 +712,7 @@ en: {
   tooClose: "Move the two points further apart.", erased: "Line cleared.", muted: "Sound off.", unmuted: "Sound on.",
   copied: "Result copied.", copyBelow: "Copy the text below.",
   perfect: "Perfect", excellent: "Excellent", good: "Well done", ok: "Not bad", missed: "Missed",
+  d_winter: "Winter", d_spring: "Spring", d_summer: "Summer", d_autumn: "Autumn", d_winterfest: "Holiday season", d_newyear: "New Year", d_lunar: "Lunar New Year", d_valentine: "Valentine's Day", d_aprilfools: "April Fools' Day", d_musicday: "World Music Day", d_halloween: "Halloween", decorHide: "Hide the decorations", decorShow: "Show the decorations",
   toBronze: {one: "Bronze was {n} point away", other: "Bronze was {n} points away"}, exact: "Right down the middle.", gap: {one: "{n} point from 50 / 50", other: "{n} points from 50 / 50"},
   copy: "Copy result", practice: "Practice", recut: "Cut this country again", next: "Next country", tapNext: "Tap or click the map for another country.", flingHint: "Drag a piece to throw it across the screen.",
   countdown: "Next country in <b>{t}</b>", badgeDaily: "No. {n}", badgeRandom: "random",
@@ -721,6 +742,7 @@ fr: {
   tooClose: "Écarte un peu plus les deux points.", erased: "Ligne effacée.", muted: "Son coupé.", unmuted: "Son rétabli.",
   copied: "Résultat copié.", copyBelow: "Copie le texte ci-dessous.",
   perfect: "Parfait", excellent: "Excellent", good: "Bien joué", ok: "Pas mal", missed: "Raté",
+  d_winter: "Hiver", d_spring: "Printemps", d_summer: "Été", d_autumn: "Automne", d_winterfest: "Fêtes de fin d'année", d_newyear: "Nouvel An", d_lunar: "Nouvel An lunaire", d_valentine: "Saint-Valentin", d_aprilfools: "Poisson d'avril", d_musicday: "Fête de la musique", d_halloween: "Halloween", decorHide: "Masquer le décor", decorShow: "Afficher le décor",
   toBronze: {one: "Il manquait {n} point pour le bronze", other: "Il manquait {n} points pour le bronze"}, exact: "Pile au milieu.", gap: {one: "À {n} point du 50 / 50", other: "À {n} points du 50 / 50"},
   copy: "Copier le résultat", practice: "S'entraîner", recut: "Recouper ce pays", next: "Pays suivant", tapNext: "Touche ou clique la carte pour un autre pays.", flingHint: "Fais glisser une pièce pour la jeter à travers l'écran.",
   countdown: "Prochain pays dans <b>{t}</b>", badgeDaily: "n° {n}", badgeRandom: "au hasard",
@@ -750,6 +772,7 @@ es: {
   tooClose: "Separa un poco más los dos puntos.", erased: "Línea borrada.", muted: "Sonido desactivado.", unmuted: "Sonido activado.",
   copied: "Resultado copiado.", copyBelow: "Copia el texto de abajo.",
   perfect: "Perfecto", excellent: "Excelente", good: "Bien hecho", ok: "No está mal", missed: "Fallado",
+  d_winter: "Invierno", d_spring: "Primavera", d_summer: "Verano", d_autumn: "Otoño", d_winterfest: "Fiestas de fin de año", d_newyear: "Año Nuevo", d_lunar: "Año Nuevo lunar", d_valentine: "San Valentín", d_aprilfools: "Día de las bromas de abril", d_musicday: "Fiesta de la Música", d_halloween: "Halloween", decorHide: "Ocultar la decoración", decorShow: "Mostrar la decoración",
   toBronze: {one: "El bronce estaba a {n} punto", other: "El bronce estaba a {n} puntos"}, exact: "Justo en el medio.", gap: {one: "A {n} punto del 50 / 50", other: "A {n} puntos del 50 / 50"},
   copy: "Copiar el resultado", practice: "Practicar", recut: "Volver a cortar este país", next: "Siguiente país", tapNext: "Toca o haz clic en el mapa para otro país.", flingHint: "Arrastra una pieza para lanzarla por la pantalla.",
   countdown: "Próximo país en <b>{t}</b>", badgeDaily: "n.º {n}", badgeRandom: "al azar",
@@ -779,6 +802,7 @@ de: {
   tooClose: "Zieh die beiden Punkte weiter auseinander.", erased: "Linie gelöscht.", muted: "Ton aus.", unmuted: "Ton an.",
   copied: "Ergebnis kopiert.", copyBelow: "Kopiere den Text unten.",
   perfect: "Perfekt", excellent: "Exzellent", good: "Gut gemacht", ok: "Nicht schlecht", missed: "Daneben",
+  d_winter: "Winter", d_spring: "Frühling", d_summer: "Sommer", d_autumn: "Herbst", d_winterfest: "Festtage", d_newyear: "Neujahr", d_lunar: "Mondneujahr", d_valentine: "Valentinstag", d_aprilfools: "Aprilscherz", d_musicday: "Fête de la Musique", d_halloween: "Halloween", decorHide: "Deko ausblenden", decorShow: "Deko einblenden",
   toBronze: {one: "Bis Bronze fehlte {n} Punkt", other: "Bis Bronze fehlten {n} Punkte"}, exact: "Genau in der Mitte.", gap: {one: "{n} Punkt von 50 / 50 entfernt", other: "{n} Punkte von 50 / 50 entfernt"},
   copy: "Ergebnis kopieren", practice: "Trainieren", recut: "Dieses Land neu schneiden", next: "Nächstes Land", tapNext: "Tippe oder klicke auf die Karte für ein anderes Land.", flingHint: "Zieh ein Teil, um es über den Bildschirm zu werfen.",
   countdown: "Nächstes Land in <b>{t}</b>", badgeDaily: "Nr. {n}", badgeRandom: "zufällig",
@@ -808,6 +832,7 @@ it: {
   tooClose: "Allontana un po' di più i due punti.", erased: "Linea cancellata.", muted: "Audio disattivato.", unmuted: "Audio attivato.",
   copied: "Risultato copiato.", copyBelow: "Copia il testo qui sotto.",
   perfect: "Perfetto", excellent: "Eccellente", good: "Ben fatto", ok: "Niente male", missed: "Mancato",
+  d_winter: "Inverno", d_spring: "Primavera", d_summer: "Estate", d_autumn: "Autunno", d_winterfest: "Feste di fine anno", d_newyear: "Capodanno", d_lunar: "Capodanno lunare", d_valentine: "San Valentino", d_aprilfools: "Pesce d'aprile", d_musicday: "Festa della musica", d_halloween: "Halloween", decorHide: "Nascondi le decorazioni", decorShow: "Mostra le decorazioni",
   toBronze: {one: "Il bronzo era a {n} punto", other: "Il bronzo era a {n} punti"}, exact: "Esattamente a metà.", gap: {one: "A {n} punto dal 50 / 50", other: "A {n} punti dal 50 / 50"},
   copy: "Copia il risultato", practice: "Allenati", recut: "Ritaglia questo paese", next: "Paese successivo", tapNext: "Tocca o clicca la mappa per un altro paese.", flingHint: "Trascina un pezzo per lanciarlo attraverso lo schermo.",
   countdown: "Prossimo paese tra <b>{t}</b>", badgeDaily: "n. {n}", badgeRandom: "a caso",
@@ -837,6 +862,7 @@ pt: {
   tooClose: "Afaste um pouco mais os dois pontos.", erased: "Linha apagada.", muted: "Som desativado.", unmuted: "Som ativado.",
   copied: "Resultado copiado.", copyBelow: "Copie o texto abaixo.",
   perfect: "Perfeito", excellent: "Excelente", good: "Muito bem", ok: "Nada mal", missed: "Errou",
+  d_winter: "Inverno", d_spring: "Primavera", d_summer: "Verão", d_autumn: "Outono", d_winterfest: "Festas de fim de ano", d_newyear: "Ano-Novo", d_lunar: "Ano-Novo Lunar", d_valentine: "Dia de São Valentim", d_aprilfools: "Dia da Mentira", d_musicday: "Dia Mundial da Música", d_halloween: "Halloween", decorHide: "Ocultar a decoração", decorShow: "Mostrar a decoração",
   toBronze: {one: "O bronze estava a {n} ponto", other: "O bronze estava a {n} pontos"}, exact: "Bem no meio.", gap: {one: "A {n} ponto do 50 / 50", other: "A {n} pontos do 50 / 50"},
   copy: "Copiar o resultado", practice: "Treinar", recut: "Cortar este país de novo", next: "Próximo país", tapNext: "Toque ou clique no mapa para outro país.", flingHint: "Arraste uma peça para arremessá-la pela tela.",
   countdown: "Próximo país em <b>{t}</b>", badgeDaily: "nº {n}", badgeRandom: "aleatório",
@@ -866,6 +892,7 @@ nl: {
   tooClose: "Zet de twee punten verder uit elkaar.", erased: "Lijn gewist.", muted: "Geluid uit.", unmuted: "Geluid aan.",
   copied: "Resultaat gekopieerd.", copyBelow: "Kopieer de tekst hieronder.",
   perfect: "Perfect", excellent: "Uitstekend", good: "Goed gedaan", ok: "Niet slecht", missed: "Mis",
+  d_winter: "Winter", d_spring: "Lente", d_summer: "Zomer", d_autumn: "Herfst", d_winterfest: "Feestdagen", d_newyear: "Nieuwjaar", d_lunar: "Maannieuwjaar", d_valentine: "Valentijnsdag", d_aprilfools: "1 april", d_musicday: "Fête de la Musique", d_halloween: "Halloween", decorHide: "Decoratie verbergen", decorShow: "Decoratie tonen",
   toBronze: {one: "Brons lag {n} punt verder", other: "Brons lag {n} punten verder"}, exact: "Precies in het midden.", gap: {one: "{n} punt van 50 / 50", other: "{n} punten van 50 / 50"},
   copy: "Resultaat kopiëren", practice: "Oefenen", recut: "Dit land opnieuw snijden", next: "Volgend land", tapNext: "Tik of klik op de kaart voor een ander land.", flingHint: "Sleep een stuk om het over het scherm te gooien.",
   countdown: "Volgend land over <b>{t}</b>", badgeDaily: "nr. {n}", badgeRandom: "willekeurig",
@@ -895,6 +922,7 @@ pl: {
   tooClose: "Odsuń punkty dalej od siebie.", erased: "Linia usunięta.", muted: "Dźwięk wyłączony.", unmuted: "Dźwięk włączony.",
   copied: "Wynik skopiowany.", copyBelow: "Skopiuj tekst poniżej.",
   perfect: "Idealnie", excellent: "Doskonale", good: "Dobra robota", ok: "Nieźle", missed: "Pudło",
+  d_winter: "Zima", d_spring: "Wiosna", d_summer: "Lato", d_autumn: "Jesień", d_winterfest: "Okres świąteczny", d_newyear: "Nowy Rok", d_lunar: "Księżycowy Nowy Rok", d_valentine: "Walentynki", d_aprilfools: "Prima aprilis", d_musicday: "Święto Muzyki", d_halloween: "Halloween", decorHide: "Ukryj dekoracje", decorShow: "Pokaż dekoracje",
   toBronze: {one: "Do brązu zabrakło {n} punktu", few: "Do brązu zabrakło {n} punktów", many: "Do brązu zabrakło {n} punktów", other: "Do brązu zabrakło {n} punktu"}, exact: "Dokładnie na środku.", gap: {one: "{n} punkt od 50 / 50", few: "{n} punkty od 50 / 50", many: "{n} punktów od 50 / 50", other: "{n} punktu od 50 / 50"},
   copy: "Kopiuj wynik", practice: "Trenuj", recut: "Przetnij ten kraj ponownie", next: "Następny kraj", tapNext: "Dotknij lub kliknij mapę, aby zagrać innym krajem.", flingHint: "Przeciągnij kawałek, aby rzucić nim przez ekran.",
   countdown: "Następny kraj za <b>{t}</b>", badgeDaily: "nr {n}", badgeRandom: "losowy",
@@ -923,6 +951,7 @@ tr: {
   tooClose: "İki noktayı biraz daha uzaklaştır.", erased: "Çizgi silindi.", muted: "Ses kapalı.", unmuted: "Ses açık.",
   copied: "Sonuç kopyalandı.", copyBelow: "Aşağıdaki metni kopyala.",
   perfect: "Mükemmel", excellent: "Harika", good: "Aferin", ok: "Fena değil", missed: "Iska",
+  d_winter: "Kış", d_spring: "İlkbahar", d_summer: "Yaz", d_autumn: "Sonbahar", d_winterfest: "Yılsonu tatili", d_newyear: "Yılbaşı", d_lunar: "Ay Yeni Yılı", d_valentine: "Sevgililer Günü", d_aprilfools: "1 Nisan şakası", d_musicday: "Dünya Müzik Günü", d_halloween: "Cadılar Bayramı", decorHide: "Süslemeleri gizle", decorShow: "Süslemeleri göster",
   toBronze: "Bronza {n} puan kaldı", exact: "Tam ortadan.", gap: "50 / 50'den {n} puan uzakta",
   copy: "Sonucu kopyala", practice: "Antrenman yap", recut: "Bu ülkeyi yeniden kes", next: "Sonraki ülke", tapNext: "Başka bir ülke için haritaya dokun ya da tıkla.", flingHint: "Bir parçayı sürükleyip ekranın öbür ucuna fırlat.",
   countdown: "Sonraki ülkeye <b>{t}</b>", badgeDaily: "No. {n}", badgeRandom: "rastgele",
@@ -951,6 +980,7 @@ ru: {
   tooClose: "Раздвинь точки подальше.", erased: "Линия стёрта.", muted: "Звук выключен.", unmuted: "Звук включён.",
   copied: "Результат скопирован.", copyBelow: "Скопируй текст ниже.",
   perfect: "Идеально", excellent: "Отлично", good: "Хорошо", ok: "Неплохо", missed: "Мимо",
+  d_winter: "Зима", d_spring: "Весна", d_summer: "Лето", d_autumn: "Осень", d_winterfest: "Праздники", d_newyear: "Новый год", d_lunar: "Лунный Новый год", d_valentine: "День святого Валентина", d_aprilfools: "День смеха", d_musicday: "Праздник музыки", d_halloween: "Хэллоуин", decorHide: "Скрыть украшения", decorShow: "Показать украшения",
   toBronze: "До бронзы не хватило {n} п. п.", exact: "Ровно посередине.", gap: "{n} п. п. от 50 / 50",
   copy: "Скопировать результат", practice: "Тренироваться", recut: "Разрезать заново", next: "Следующая страна", tapNext: "Коснись карты или нажми на неё, чтобы сыграть другой страной.", flingHint: "Потяни кусок, чтобы швырнуть его по экрану.",
   countdown: "Следующая страна через <b>{t}</b>", badgeDaily: "№ {n}", badgeRandom: "случайная",
@@ -979,6 +1009,7 @@ ja: {
   tooClose: "2つの点をもう少し離してください。", erased: "線を消しました。", muted: "サウンドをオフにしました。", unmuted: "サウンドをオンにしました。",
   copied: "結果をコピーしました。", copyBelow: "下のテキストをコピーしてください。",
   perfect: "パーフェクト", excellent: "エクセレント", good: "お見事", ok: "まあまあ", missed: "ミス",
+  d_winter: "冬", d_spring: "春", d_summer: "夏", d_autumn: "秋", d_winterfest: "年末年始", d_newyear: "新年", d_lunar: "旧正月", d_valentine: "バレンタインデー", d_aprilfools: "エイプリルフール", d_musicday: "音楽の日", d_halloween: "ハロウィン", decorHide: "飾りを隠す", decorShow: "飾りを表示",
   toBronze: "銅メダルまであと {n} ポイント", exact: "ど真ん中。", gap: "50 / 50との差 {n}ポイント",
   copy: "結果をコピー", practice: "練習する", recut: "この国をもう一度切る", next: "次の国", tapNext: "地図をタップまたはクリックすると、別の国で遊べます。", flingHint: "ピースをドラッグすると、画面の向こうへ投げられます。",
   countdown: "次の国まで <b>{t}</b>", badgeDaily: "No.{n}", badgeRandom: "ランダム",
@@ -1007,6 +1038,7 @@ ko: {
   tooClose: "두 점을 조금 더 떨어뜨리세요.", erased: "선을 지웠어요.", muted: "소리를 껐어요.", unmuted: "소리를 켰어요.",
   copied: "결과를 복사했어요.", copyBelow: "아래 텍스트를 복사하세요.",
   perfect: "완벽해요", excellent: "훌륭해요", good: "잘했어요", ok: "나쁘지 않아요", missed: "빗나갔어요",
+  d_winter: "겨울", d_spring: "봄", d_summer: "여름", d_autumn: "가을", d_winterfest: "연말연시", d_newyear: "새해", d_lunar: "설날", d_valentine: "밸런타인데이", d_aprilfools: "만우절", d_musicday: "음악의 날", d_halloween: "핼러윈", decorHide: "장식 숨기기", decorShow: "장식 보기",
   toBronze: "동메달까지 {n}점 부족", exact: "정확히 한가운데.", gap: "50 / 50과 {n}점 차이",
   copy: "결과 복사", practice: "연습하기", recut: "이 나라 다시 자르기", next: "다음 나라", tapNext: "지도를 탭하거나 클릭하면 다른 나라로 넘어가요.", flingHint: "조각을 끌어서 화면 너머로 던져 보세요.",
   countdown: "다음 나라까지 <b>{t}</b>", badgeDaily: "제{n}회", badgeRandom: "무작위",
@@ -1035,6 +1067,7 @@ zh: {
   tooClose: "请把两个点拉开一些。", erased: "已清除线条。", muted: "声音已关闭。", unmuted: "声音已打开。",
   copied: "结果已复制。", copyBelow: "请复制下面的文字。",
   perfect: "完美", excellent: "优秀", good: "干得好", ok: "还不错", missed: "失手了",
+  d_winter: "冬天", d_spring: "春天", d_summer: "夏天", d_autumn: "秋天", d_winterfest: "年末节日", d_newyear: "新年", d_lunar: "农历新年", d_valentine: "情人节", d_aprilfools: "愚人节", d_musicday: "音乐节", d_halloween: "万圣节", decorHide: "隐藏装饰", decorShow: "显示装饰",
   toBronze: "距铜牌还差 {n} 个百分点", exact: "正好在中间。", gap: "距 50 / 50 相差 {n} 个百分点",
   copy: "复制结果", practice: "去练习", recut: "重新切这个国家", next: "下一个国家", tapNext: "点击地图，换一个国家。", flingHint: "拖动一块碎片，把它扔出去。",
   countdown: "距下一个国家还有 <b>{t}</b>", badgeDaily: "第 {n} 期", badgeRandom: "随机",
@@ -1748,6 +1781,367 @@ function setupAdventure(){
 }
 if(ADV) setupAdventure();
 
+/* ---------- seasons and holidays: a decoration layer that changes through the year ---------- */
+// first day of the Lunar New Year
+const DECOR_LUNAR = {2026: "02-17", 2027: "02-06", 2028: "01-26", 2029: "02-13", 2030: "02-03", 2031: "01-23", 2032: "02-11", 2033: "01-31", 2034: "02-19", 2035: "02-08"};
+const DECOR_IDS = ["winter", "spring", "summer", "autumn", "winterfest", "newyear", "lunar", "valentine", "aprilfools", "musicday", "halloween"];
+function decorSouth(){ // seasons are reversed below the equator: guessed from the time zone
+  try{ const z = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    return /^(Australia|Antarctica|Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Noumea|Efate)|America\/(Argentina|Santiago|Sao_Paulo|Montevideo|Asuncion|Punta_Arenas)|Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Maseru|Mbabane|Lusaka|Blantyre)|Indian\/(Mauritius|Reunion|Antananarivo))/.test(z);
+  }catch(e){ return false; }
+}
+// the holiday of the day if there is one, else the season (meteorological seasons: winter is December to February)
+function decorFor(d = new Date()){
+  const y = d.getFullYear(), m = d.getMonth() + 1, md = m * 100 + d.getDate();
+  if(md >= 1231 || md <= 102) return "newyear";
+  const ln = DECOR_LUNAR[y];
+  if(ln){ const [lm, ld] = ln.split("-").map(Number), diff = (d - new Date(y, lm - 1, ld)) / 864e5; if(diff >= -1 && diff < 7) return "lunar"; }
+  if(md === 213 || md === 214) return "valentine";
+  if(md === 401) return "aprilfools";
+  if(md === 621) return "musicday";
+  if(md >= 1024 && md <= 1031) return "halloween";
+  if(md >= 1218 && md <= 1230) return "winterfest";
+  let q = Math.floor((m % 12) / 3);
+  if(decorSouth()) q = (q + 2) % 4;
+  return ["winter", "spring", "summer", "autumn"][q];
+}
+
+// what each decoration is made of: drifting particles, colours, and an ornament on the map
+const DP = {
+  winter:     {parts: [["flake", 46]], cols: ["#ffffff", "#eef4f8", "#dce9f1"]},
+  spring:     {parts: [["petal", 30]], cols: ["#f6c6d0", "#fbe4e9", "#f2a7b8", "#ffffff"]},
+  summer:     {parts: [["butterfly", 6], ["mote", 24]], cols: ["#f2c14e", "#7fb7d9", "#f29e6d", "#e86a5a"], glow: ["#fff3b0", "#ffe08a"]},
+  autumn:     {parts: [["leaf", 26]], cols: ["#d9822b", "#b5462a", "#e0b03a", "#8c5a2b", "#c76a2d"]},
+  winterfest: {parts: [["flake", 34], ["sparkle", 10]], cols: ["#ffffff", "#eef4f8"], glow: ["#ffe7a0", "#ffffff"], bulbs: ["#e0484f", "#f2c14e", "#4fae6a", "#5aa9d6", "#f29e6d"]},
+  newyear:    {parts: [["confetti", 42], ["firework", 1]], cols: ["#f2c14e", "#e0486b", "#5bc0be", "#ece4ba", "#9b7fd6"]},
+  lunar:      {parts: [["blossom", 16], ["sparkle", 14]], cols: ["#f4a6b4", "#fbd3db", "#f7c1cb"], glow: ["#f2c14e", "#ffe08a"]},
+  valentine:  {parts: [["heart", 22]], cols: ["#e0486b", "#f28aa0", "#c22d4f", "#f6b8c6"]},
+  aprilfools: {parts: [["fish", 8]], cols: ["#5aa9d6", "#f29e6d", "#9ad17b", "#f2c14e"]},
+  musicday:   {parts: [["note", 20]], cols: ["#f2c14e", "#ece4ba", "#f29e6d", "#7fb7d9"]},
+  halloween:  {parts: [["bat", 9], ["ember", 18]], cols: ["#17110f"], glow: ["#e8742a", "#f2a03d"], pixelCols: ["#6a5580", "#7d6894"]},
+};
+// colours toned to the version: aged ink for the Adventure chart, unchanged elsewhere
+function decorTone(c){
+  if(!ADV) return c;
+  const a = parseInt(c.slice(1), 16), b = [0x8b, 0x6a, 0x3e], k = .24;
+  return "#" + [16, 8, 0].map((s, i) => Math.round(((a >> s) & 255) * (1 - k) + b[i] * k).toString(16).padStart(2, "0")).join("");
+}
+const DC = {id: null, on: true, parts: [], cv: null, g: null, W: 0, H: 0, sc: 1, last: 0, raf: 0, nextBurst: 0, rm: false};
+const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+
+function spawn(kind, fresh){
+  const P = DP[DC.id], W = DC.W, H = DC.H, big = PIXEL ? 1.35 : 1, p = {kind, t: 0, ph: rnd(0, 6.28), col: decorTone(pick(PIXEL && P.pixelCols ? P.pixelCols : P.cols))};
+  const top = () => fresh ? rnd(-H * .05, H) : rnd(-60, -10), bottom = () => fresh ? rnd(0, H * 1.05) : H + rnd(10, 60);
+  switch(kind){
+    case "flake": Object.assign(p, {x: rnd(0, W), y: top(), r: rnd(1.2, 3.8) * big, vy: rnd(16, 46), sw: rnd(8, 26), f: rnd(.3, .9)}); break;
+    case "petal": case "blossom": Object.assign(p, {x: rnd(-40, W), y: top(), r: rnd(4.5, 8.5) * big, vy: rnd(18, 38), vx: rnd(8, 28), sw: rnd(10, 26), f: rnd(.4, 1), rot: rnd(0, 6.28), spin: rnd(-1.6, 1.6)}); break;
+    case "leaf": Object.assign(p, {x: rnd(0, W), y: top(), r: rnd(8, 15) * big, vy: rnd(24, 52), sw: rnd(28, 60), f: rnd(.3, .7), rot: rnd(0, 6.28), spin: rnd(-1.4, 1.4)}); break;
+    case "confetti": Object.assign(p, {x: rnd(0, W), y: top(), r: rnd(3.5, 6) * big, vy: rnd(38, 80), sw: rnd(6, 18), f: rnd(.8, 2), rot: rnd(0, 6.28), spin: rnd(-6, 6)}); break;
+    case "heart": Object.assign(p, {x: rnd(0, W), y: bottom(), r: rnd(6, 13) * big, vy: -rnd(18, 42), sw: rnd(8, 22), f: rnd(.5, 1.1)}); break;
+    case "note": Object.assign(p, {x: rnd(0, W), y: bottom(), r: rnd(9, 15) * big, vy: -rnd(20, 40), sw: rnd(10, 28), f: rnd(.4, .9), alt: Math.random() < .5}); break;
+    case "ember": Object.assign(p, {x: rnd(0, W), y: bottom(), r: rnd(1.4, 3) * big, vy: -rnd(14, 34), sw: rnd(6, 20), f: rnd(.5, 1.4), col: pick(P.glow)}); break;
+    case "sparkle": case "mote": Object.assign(p, {x: rnd(0, W), y: rnd(0, H), r: rnd(2.5, kind === "mote" ? 3.5 : 6.5) * big, life: rnd(1.6, 3.4), vx: rnd(-8, 8), vy: rnd(-8, 4), col: pick(P.glow)}); if(fresh) p.t = rnd(0, p.life); break;
+    case "fish": { const dir = Math.random() < .5 ? 1 : -1; Object.assign(p, {dir, x: fresh ? rnd(0, W) : dir > 0 ? -50 : W + 50, y: rnd(H * .1, H * .9), r: rnd(13, 22) * big, vx: dir * rnd(26, 60), sw: rnd(6, 16), f: rnd(.4, .8)}); break; }
+    case "bat": { const dir = Math.random() < .5 ? 1 : -1; Object.assign(p, {dir, x: fresh ? rnd(0, W) : dir > 0 ? -40 : W + 40, y: rnd(H * .05, H * .7), r: rnd(11, 18) * big, vx: dir * rnd(55, 120), sw: rnd(10, 30), f: rnd(.6, 1.4)}); break; }
+    case "butterfly": Object.assign(p, {x: rnd(0, W), y: rnd(0, H), r: rnd(8, 12) * big, head: rnd(0, 6.28), sp: rnd(26, 46)}); break;
+  }
+  return p;
+}
+function decorParticles(){
+  DC.parts = [];
+  if(!DP[DC.id]) return;
+  for(const [kind, n] of DP[DC.id].parts){
+    if(kind === "firework") continue;
+    const count = Math.round(n * Math.min(1, DC.W * DC.H / (1280 * 860)) + n * .25);
+    for(let i = 0; i < count; i++) DC.parts.push(spawn(kind, true));
+  }
+}
+// one burst of a firework: sparks flying out from a point and falling
+function burst(){
+  const P = DP.newyear, x = rnd(DC.W * .12, DC.W * .88), y = rnd(DC.H * .08, DC.H * .38), col = decorTone(pick(P.cols)), n = PIXEL ? 22 : 34;
+  for(let i = 0; i < n; i++){ const a = i / n * 6.283 + rnd(-.1, .1), s = rnd(70, 150); DC.parts.push({kind: "spark", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: rnd(1, 1.6), col, r: PIXEL ? 2.6 : 1.8}); }
+}
+
+/* drawing: the same shapes for every version; the Pixel version draws them small and blows them up */
+function heartPath(g, r){ g.beginPath(); g.moveTo(0, r * .9); g.bezierCurveTo(-r * 1.3, 0, -r * .7, -r * 1.05, 0, -r * .35); g.bezierCurveTo(r * .7, -r * 1.05, r * 1.3, 0, 0, r * .9); g.closePath(); }
+function leafPath(g, r){ g.beginPath(); g.moveTo(0, -r); g.bezierCurveTo(r * .75, -r * .55, r * .7, r * .45, 0, r * .8); g.bezierCurveTo(-r * .7, r * .45, -r * .75, -r * .55, 0, -r); g.closePath(); }
+function drawPart(g, p, dt){
+  const k = p.kind;
+  if(k === "flake"){
+    g.fillStyle = p.col; g.globalAlpha = .85;
+    if(p.r < 3 || PIXEL){ g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); }
+    else { g.strokeStyle = p.col; g.lineWidth = .9; g.beginPath(); for(let i = 0; i < 6; i++){ const a = i * Math.PI / 3 + p.ph, c = Math.cos(a), s = Math.sin(a); g.moveTo(p.x, p.y); g.lineTo(p.x + c * p.r * 1.6, p.y + s * p.r * 1.6); } g.stroke(); }
+  } else if(k === "petal" || k === "blossom"){
+    g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, .55 + .45 * Math.abs(Math.sin(p.t * 1.6 + p.ph))); g.fillStyle = p.col;
+    if(k === "petal"){ g.beginPath(); g.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); g.fill(); }
+    else { for(let i = 0; i < 5; i++){ const a = i * 1.2566; g.beginPath(); g.arc(Math.cos(a) * p.r * .5, Math.sin(a) * p.r * .5, p.r * .42, 0, 6.283); g.fill(); } g.fillStyle = decorTone("#f2c14e"); g.beginPath(); g.arc(0, 0, p.r * .25, 0, 6.283); g.fill(); }
+    g.restore();
+  } else if(k === "leaf"){
+    g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(.6 + .4 * Math.abs(Math.cos(p.t * 1.2 + p.ph)), 1); g.fillStyle = p.col; leafPath(g, p.r); g.fill();
+    if(!PIXEL){ g.strokeStyle = "rgba(60,30,10,.35)"; g.lineWidth = .8; g.beginPath(); g.moveTo(0, -p.r * .8); g.lineTo(0, p.r * 1.15); g.stroke(); }
+    g.restore();
+  } else if(k === "confetti"){
+    g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.t * p.f * 3 + p.ph)); g.fillStyle = p.col; g.fillRect(-p.r * .5, -p.r, p.r, p.r * 2); g.restore();
+  } else if(k === "heart"){
+    g.save(); g.translate(p.x, p.y); g.rotate(Math.sin(p.t * p.f * 2 + p.ph) * .25); g.globalAlpha = .9; g.fillStyle = p.col; heartPath(g, p.r); g.fill(); g.restore();
+  } else if(k === "note"){
+    const a = Math.min(1, (p.y / DC.H) * 1.6); g.globalAlpha = Math.max(0, a) * .9;
+    g.save(); g.translate(p.x, p.y); g.rotate(Math.sin(p.t * p.f * 2 + p.ph) * .2); g.fillStyle = g.strokeStyle = p.col; g.lineWidth = Math.max(1.6, p.r * .14);
+    const r = p.r; g.beginPath(); g.ellipse(0, 0, r * .36, r * .26, -.4, 0, 6.283); g.fill();
+    g.beginPath(); g.moveTo(r * .32, -r * .08); g.lineTo(r * .32, -r * 1.2);
+    if(p.alt){ g.lineTo(r * 1.15, -r * 1.4); g.lineTo(r * 1.15, -r * .3); g.stroke(); g.beginPath(); g.ellipse(r * .83, -r * .2, r * .36, r * .26, -.4, 0, 6.283); g.fill(); }
+    else { g.stroke(); g.beginPath(); g.moveTo(r * .32, -r * 1.2); g.quadraticCurveTo(r * .9, -r * .9, r * .75, -r * .45); g.stroke(); }
+    g.restore();
+  } else if(k === "ember" || k === "mote" || k === "spark"){
+    let a = 1;
+    if(k === "ember") a = Math.min(1, p.y / DC.H * 1.4) * (.6 + .4 * Math.sin(p.t * 9 + p.ph));
+    if(k === "mote") a = Math.sin(Math.min(1, p.t / p.life) * Math.PI) * (.6 + .4 * Math.sin(p.t * 5 + p.ph));
+    if(k === "spark") a = 1 - p.t / p.life;
+    g.globalAlpha = Math.max(0, a); g.fillStyle = p.col;
+    if(!PIXEL){ g.shadowColor = p.col; g.shadowBlur = p.r * 4; }
+    g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); g.shadowBlur = 0;
+    if(k === "spark" && !PIXEL){ g.strokeStyle = p.col; g.lineWidth = p.r * .8; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .05, p.y - p.vy * .05); g.stroke(); }
+  } else if(k === "sparkle"){
+    const a = Math.sin(Math.min(1, p.t / p.life) * Math.PI), r = p.r * (.5 + .5 * a);
+    g.globalAlpha = a; g.fillStyle = p.col; g.beginPath();
+    g.moveTo(p.x, p.y - r * 1.6); g.quadraticCurveTo(p.x, p.y, p.x + r * 1.6, p.y); g.quadraticCurveTo(p.x, p.y, p.x, p.y + r * 1.6); g.quadraticCurveTo(p.x, p.y, p.x - r * 1.6, p.y); g.quadraticCurveTo(p.x, p.y, p.x, p.y - r * 1.6); g.fill();
+  } else if(k === "fish"){
+    const r = p.r; g.save(); g.translate(p.x, p.y); g.scale(p.dir, 1); g.rotate(Math.sin(p.t * p.f * 3 + p.ph) * .08);
+    const wag = Math.sin(p.t * 9 + p.ph) * r * .22;
+    g.fillStyle = p.col; g.beginPath(); g.moveTo(r, 0); g.quadraticCurveTo(r * .2, -r * .62, -r * .55, -r * .05); g.lineTo(-r * 1.05, -r * .45 + wag); g.lineTo(-r * .95, wag * .4); g.lineTo(-r * 1.05, r * .45 + wag); g.lineTo(-r * .55, r * .05); g.quadraticCurveTo(r * .2, r * .62, r, 0); g.fill();
+    if(!PIXEL){ g.strokeStyle = "rgba(255,255,255,.75)"; g.setLineDash([2.5, 2.5]); g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
+    g.fillStyle = "#1c1a18"; g.beginPath(); g.arc(r * .55, -r * .1, Math.max(1.2, r * .08), 0, 6.283); g.fill();
+    g.restore();
+  } else if(k === "bat"){
+    const r = p.r, fl = Math.sin(p.t * 14 + p.ph), ty = -r * (.15 + .55 * fl); g.save(); g.translate(p.x, p.y); g.scale(p.dir, 1);
+    g.fillStyle = p.col; g.beginPath();
+    for(const s of [1, -1]){ // two wings with a scalloped trailing edge
+      g.moveTo(s * r * .1, -r * .12);
+      g.quadraticCurveTo(s * r * .5, ty - r * .25, s * r * 1.25, ty);
+      g.quadraticCurveTo(s * r * 1.1, ty + r * .2, s * r * 1.02, ty * .35 + r * .28);
+      g.quadraticCurveTo(s * r * .85, ty * .25 + r * .05, s * r * .66, ty * .2 + r * .3);
+      g.quadraticCurveTo(s * r * .45, ty * .1 + r * .1, s * r * .1, r * .18); g.closePath();
+    }
+    g.moveTo(r * .22, 0); g.ellipse(0, 0, r * .22, r * .3, 0, 0, 6.283);
+    g.moveTo(-r * .17, -r * .2); g.lineTo(-r * .12, -r * .46); g.lineTo(-r * .03, -r * .26); g.lineTo(r * .03, -r * .26); g.lineTo(r * .12, -r * .46); g.lineTo(r * .17, -r * .2); g.closePath();
+    g.fill();
+    if(ADV){ g.strokeStyle = "rgba(255,206,150,.5)"; g.lineWidth = 1; g.stroke(); }
+    g.restore();
+  } else if(k === "butterfly"){
+    const r = p.r, fl = .25 + .75 * Math.abs(Math.sin(p.t * 11 + p.ph)); g.save(); g.translate(p.x, p.y); g.rotate(p.head + Math.PI / 2);
+    g.fillStyle = p.col;
+    for(const s of [1, -1]){ g.save(); g.scale(s * fl, 1); g.beginPath(); g.ellipse(r * .55, -r * .3, r * .55, r * .42, -.5, 0, 6.283); g.ellipse(r * .45, r * .32, r * .38, r * .3, .5, 0, 6.283); g.fill(); g.restore(); }
+    g.fillStyle = "#2a1f18"; g.fillRect(-r * .07, -r * .55, r * .14, r * 1.1); g.restore();
+  }
+  g.globalAlpha = 1;
+}
+function stepPart(p, dt){
+  p.t += dt;
+  const k = p.kind;
+  if(k === "butterfly"){
+    p.head += (Math.random() - .5) * 2.4 * dt + Math.sin(p.t * .7 + p.ph) * .4 * dt;
+    p.x += Math.cos(p.head) * p.sp * dt; p.y += Math.sin(p.head) * p.sp * dt;
+    if(p.x < -20) p.x = DC.W + 20; if(p.x > DC.W + 20) p.x = -20; if(p.y < -20) p.y = DC.H + 20; if(p.y > DC.H + 20) p.y = -20;
+    return true;
+  }
+  if(k === "sparkle" || k === "mote"){ p.x += p.vx * dt; p.y += p.vy * dt; return p.t < p.life; }
+  if(k === "spark"){ p.vy += 90 * dt; p.vx *= 1 - .9 * dt; p.vy *= 1 - .6 * dt; p.x += p.vx * dt; p.y += p.vy * dt; return p.t < p.life; }
+  if(k === "fish" || k === "bat"){ p.x += p.vx * dt; p.y += Math.cos(p.t * p.f * 2 + p.ph) * p.sw * dt; return p.dir > 0 ? p.x < DC.W + 60 : p.x > -60; }
+  p.y += p.vy * dt; p.x += Math.cos(p.t * p.f * 2 + p.ph) * p.sw * dt + (p.vx || 0) * dt;
+  if(p.rot !== undefined) p.rot += p.spin * dt;
+  return p.vy > 0 ? p.y < DC.H + 30 : p.y > -40;
+}
+function decorFrame(now){
+  DC.raf = 0;
+  if(!DC.on || DC.rm || document.hidden || !DC.id) return;
+  const dt = Math.min(.05, (now - (DC.last || now)) / 1000); DC.last = now;
+  const g = DC.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, DC.cv.width, DC.cv.height);
+  g.setTransform(DC.sc, 0, 0, DC.sc, 0, 0); g.lineCap = "round"; g.lineJoin = "round";
+  if(DC.id === "newyear" && now > DC.nextBurst){ burst(); DC.nextBurst = now + rnd(1100, 2400); }
+  const keep = [];
+  for(const p of DC.parts){
+    if(!stepPart(p, dt)){ if(p.kind !== "spark") keep.push(spawn(p.kind, false)); continue; }
+    drawPart(g, p, dt); keep.push(p);
+  }
+  DC.parts = keep;
+  if(PIXEL) crisp(g, DC.cv);
+  DC.raf = requestAnimationFrame(decorFrame);
+}
+// Pixel version: no soft edges, a pixel is there or not
+function crisp(g, cv){
+  const im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
+  for(let i = 3; i < d.length; i += 4) if(d[i]) d[i] = d[i] > 96 ? 255 : 0;
+  g.putImageData(im, 0, 0);
+}
+function decorResize(){
+  if(!DC.cv) return;
+  DC.W = innerWidth; DC.H = innerHeight;
+  const r = PIXEL ? 1 / 3 : Math.min(2, window.devicePixelRatio || 1);
+  DC.cv.width = Math.max(1, Math.round(DC.W * r)); DC.cv.height = Math.max(1, Math.round(DC.H * r)); DC.sc = r;
+  decorParticles(); decorOrnament();
+}
+function decorRun(){ if(!DC.raf && DC.on && !DC.rm && DC.id){ DC.last = 0; DC.raf = requestAnimationFrame(decorFrame); } }
+
+/* ornaments on the map square, drawn as SVG over a 100 x 100 box */
+function ornamentSvg(id){
+  const T = decorTone;
+  if(id === "winter"){
+    let d = "M0 0H100V1.6";
+    for(let x = 100; x > 0; x -= 6.25){ const y = 1.6 + (x / 6.25 % 3 === 0 ? 2.6 : 1.1); d += `Q${x - 3.1} ${y + 1.2} ${x - 6.25} 1.6`; }
+    return `<path d="${d}Z" fill="${T("#ffffff")}" opacity=".94"/><path d="M0 1.6H100" stroke="${T("#dce9f1")}" stroke-width=".4" opacity=".6"/>`;
+  }
+  if(id === "winterfest"){
+    const P = DP.winterfest; let s = "", wire = "M-2 1.5";
+    for(let i = 0; i < 5; i++){ const x0 = -2 + i * 20.8, x1 = x0 + 20.8; wire += `Q${x0 + 10.4} 8.5 ${x1} 1.5`; }
+    s += `<path d="${wire}" fill="none" stroke="#1d2a22" stroke-width=".55"/>`;
+    for(let i = 0; i < 15; i++){
+      const seg = Math.floor(i / 3), u = (i % 3 + .5) / 3, x0 = -2 + seg * 20.8, x = x0 + 20.8 * u, y = 1.5 + 2 * (1 - u) * u * 7 * 1, c = P.bulbs[i % P.bulbs.length];
+      s += `<g class="bulb" style="animation-delay:${(i % 4) * .4}s"><rect x="${x - .55}" y="${y - .2}" width="1.1" height="1" fill="#2a3a30"/><ellipse cx="${x}" cy="${y + 1.9}" rx="1" ry="1.5" fill="${T(c)}"/><ellipse cx="${x - .3}" cy="${y + 1.4}" rx=".3" ry=".5" fill="#fff" opacity=".6"/></g>`;
+    }
+    return s;
+  }
+  if(id === "newyear"){
+    const cols = DP.newyear.cols; let s = "";
+    [[3, 0, 1], [97, 0, -1]].forEach(([x, y, dir], j) => {
+      for(let i = 0; i < 3; i++){
+        const c = T(cols[(i + j * 2) % cols.length]), x0 = x + dir * i * 2.2;
+        s += `<path d="M${x0} ${y}c${dir * 3} 3 ${-dir * 2} 5 ${dir * 1} 8s${-dir * 3} 5 ${dir * 0} 8s${dir * 3} 4 ${-dir * 1} 7" fill="none" stroke="${c}" stroke-width="1" stroke-linecap="round"/>`;
+      }
+    });
+    return s;
+  }
+  if(id === "lunar"){
+    const lantern = x => `<g class="lantern"><path d="M${x} 0V4" stroke="#5a3a1a" stroke-width=".4"/><rect x="${x - 2.2}" y="4" width="4.4" height="1.2" rx=".3" fill="${T("#d6a43a")}"/>` +
+      `<ellipse cx="${x}" cy="10" rx="5" ry="5" fill="${T("#c8202f")}"/><path d="M${x - 2.4} 5.6Q${x - 3.3} 10 ${x - 2.4} 14.4M${x} 5V15M${x + 2.4} 5.6Q${x + 3.3} 10 ${x + 2.4} 14.4" stroke="${T("#8f1520")}" stroke-width=".35" fill="none"/>` +
+      `<rect x="${x - 2.2}" y="14.6" width="4.4" height="1.2" rx=".3" fill="${T("#d6a43a")}"/><path d="M${x - .8} 15.8h1.6l.5 4.2h-2.6z" fill="${T("#f2c14e")}"/></g>`;
+    return lantern(12) + lantern(88);
+  }
+  if(id === "aprilfools"){
+    const c = T("#5aa9d6");
+    return `<g transform="translate(91 47) rotate(-14)"><path d="M6 0Q1 -4.6 -4 -.4L-8 -3.6 -7.2 0 -8 3.6 -4 .4Q1 4.6 6 0Z" fill="${c}" stroke="#fff" stroke-width=".45" stroke-dasharray="1 .8"/><circle cx="3.3" cy="-.8" r=".7" fill="#1c1a18"/>` +
+      `<path d="M-1 -1.5Q.3 0 -1 1.5M1 -1.9Q2.4 0 1 1.9" fill="none" stroke="#fff" stroke-width=".35" opacity=".7"/></g><rect x="88.6" y="43.2" width="6.4" height="2.4" fill="rgba(240,232,206,.75)" transform="rotate(24 91.8 44.4)"/>`;
+  }
+  if(id === "spring"){
+    let s = `<path d="M-1 3Q9 6 16 4T27 8" fill="none" stroke="${T("#6b4a2c")}" stroke-width="1" stroke-linecap="round"/><path d="M11 5Q13 9 18 10" fill="none" stroke="${T("#6b4a2c")}" stroke-width=".6"/>`;
+    for(const [x, y, r] of [[6, 4.4, 2.2], [15, 4.2, 2.5], [23, 6, 2], [18, 10, 1.8], [27, 8.4, 1.3]]){
+      for(let i = 0; i < 5; i++){ const a = i * 1.2566 - 1.57; s += `<circle cx="${(x + Math.cos(a) * r * .55).toFixed(2)}" cy="${(y + Math.sin(a) * r * .55).toFixed(2)}" r="${(r * .45).toFixed(2)}" fill="${T(i % 2 ? "#f6c6d0" : "#fbe4e9")}"/>`; }
+      s += `<circle cx="${x}" cy="${y}" r="${r * .22}" fill="${T("#e0a33a")}"/>`;
+    }
+    return s;
+  }
+  if(id === "autumn"){
+    const cols = DP.autumn.cols; let s = "";
+    [[4, 96, 40, 4.2], [9, 97.5, -20, 3.6], [14.5, 96.6, 70, 3.2], [6.5, 92.6, 120, 3]].forEach(([x, y, a, r], i) => {
+      s += `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 ${-r}C${r * .75} ${-r * .55} ${r * .7} ${r * .45} 0 ${r * .8}C${-r * .7} ${r * .45} ${-r * .75} ${-r * .55} 0 ${-r}Z" fill="${T(cols[i % cols.length])}"/><path d="M0 ${-r * .8}V${r * 1.15}" stroke="rgba(60,30,10,.4)" stroke-width=".3"/></g>`;
+    });
+    return s;
+  }
+  if(id === "summer"){ // a sun peeking in at the corner
+    let rays = "";
+    for(let i = 0; i < 9; i++){ const a = Math.PI / 2 + i * Math.PI / 16, c = Math.cos(a), si = Math.sin(a); rays += `M${(100 + c * 11).toFixed(2)} ${(si * 11).toFixed(2)}L${(100 + c * 16).toFixed(2)} ${(si * 16).toFixed(2)}`; }
+    return `<path d="${rays}" stroke="${T("#f2c14e")}" stroke-width="1.4" stroke-linecap="round"/><circle cx="100" cy="0" r="9" fill="${T("#f2c14e")}"/><circle cx="100" cy="0" r="6.4" fill="${T("#f7d77a")}"/>`;
+  }
+  if(id === "valentine"){ // a wax seal in the shape of a heart, on a ribbon
+    return `<g transform="translate(91 91) rotate(-10)"><path d="M-3 2l-2.4 6 2.2-.8 1.2 2 1.6-6zM3 2l2.4 6-2.2-.8-1.2 2-1.6-6z" fill="${T("#e0486b")}"/>` +
+      `<circle r="5.2" fill="${T("#b8243f")}"/><circle r="4.2" fill="none" stroke="${T("#8f1530")}" stroke-width=".5"/><path d="M0 2.6C-3.6 0-3.6-2.4-1.8-2.6-.8-2.7-.2-2 0-1.3c.2-.7.8-1.4 1.8-1.3 1.8.2 1.8 2.6-1.8 5.2z" fill="${T("#e86a84")}"/></g>`;
+  }
+  if(id === "musicday"){ // a stave across the top, with a few notes on it
+    let st = "", notes = "";
+    for(let i = 0; i < 5; i++) st += `M0 ${2 + i * 1.3}Q50 ${5 + i * 1.3} 100 ${2 + i * 1.3}`;
+    [[14, 6.4], [30, 4.6], [47, 7.2], [66, 5.2], [84, 3.4]].forEach(([x, y], i) => { const c = T(DP.musicday.cols[i % 4]);
+      notes += `<ellipse cx="${x}" cy="${y}" rx="1.3" ry=".95" transform="rotate(-20 ${x} ${y})" fill="${c}"/><path d="M${x + 1.15} ${y - .2}V${y - 5}" stroke="${c}" stroke-width=".45"/>`; });
+    return `<path d="${st}" fill="none" stroke="${T("#ece4ba")}" stroke-width=".25" opacity=".75"/>${notes}`;
+  }
+  if(id === "halloween"){
+    const pumpkin = (x, s) => `<g transform="translate(${x} 95.4) scale(${s})"><path d="M0 -4.6q.4 -1.6 1.6 -2.2" stroke="${T("#4a6b2c")}" stroke-width=".9" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-2.3" cy="0" rx="3" ry="4" fill="${T("#d9661f")}"/><ellipse cx="2.3" cy="0" rx="3" ry="4" fill="${T("#d9661f")}"/><ellipse cx="0" cy="0" rx="3.1" ry="4.4" fill="${T("#e8742a")}"/>` +
+      `<path d="M-2.6 -1.2l1.2 -1.3 1 1.3zM2.6 -1.2l-1.2 -1.3 -1 1.3zM-2.8 1.2q2.8 2.4 5.6 0l-1 .8 -.9 -.6 -.9.7 -.9 -.7 -.9.6z" fill="#2a160a"/></g>`;
+    let web = "", cx = 100, cy = 0;
+    for(let i = 0; i <= 5; i++){ const a = Math.PI / 2 + i * Math.PI / 10; web += `M${cx} ${cy}L${(cx + Math.cos(a) * 18).toFixed(2)} ${(cy + Math.sin(a) * 18).toFixed(2)}`; }
+    for(const r of [5, 9.5, 14]){ let d = ""; for(let i = 0; i <= 5; i++){ const a = Math.PI / 2 + i * Math.PI / 10, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2); } web += d; }
+    return `<path d="${web}" fill="none" stroke="rgba(240,236,226,.7)" stroke-width=".3"/>` + pumpkin(7, 1) + pumpkin(92.5, .8);
+  }
+  return "";
+}
+function decorOrnament(){
+  const st = $("stage"); if(!st) return;
+  let box = st.querySelector(".ornament");
+  const svg = DC.on && DC.id ? ornamentSvg(DC.id) : "";
+  if(!svg){ if(box) box.remove(); return; }
+  if(!box){ box = document.createElement("div"); box.className = "ornament"; box.setAttribute("aria-hidden", "true"); st.appendChild(box); }
+  const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>`;
+  if(!PIXEL){ box.innerHTML = full; return; }
+  // Pixel version: the ornament drawn on a coarse grid and blown up
+  const n = 120, c = document.createElement("canvas"); c.width = c.height = n; box.innerHTML = ""; box.appendChild(c);
+  const img = new Image();
+  img.onload = () => { const g = c.getContext("2d"); g.drawImage(img, 0, 0, n, n); crisp(g, c); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(full);
+}
+
+/* the badge next to the title: shows the decoration of the day, and turns it on or off */
+function decorIcon(id){
+  const T = decorTone, c = DP[id].cols, w = `fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  switch(id){
+    case "winter": return `<g ${w}><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></g>`;
+    case "spring": return [0, 1, 2, 3, 4].map(i => { const a = i * 1.2566 - 1.57; return `<circle cx="${(12 + Math.cos(a) * 4.6).toFixed(2)}" cy="${(12 + Math.sin(a) * 4.6).toFixed(2)}" r="3.6" fill="${T("#f2a7b8")}"/>`; }).join("") + `<circle cx="12" cy="12" r="2.4" fill="${T("#f2c14e")}"/>`;
+    case "summer": return `<circle cx="12" cy="12" r="4.6" fill="${T("#f2c14e")}"/><g ${w.replace("currentColor", T("#f2c14e"))}>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * .785; return `<path d="M${(12 + Math.cos(a) * 7.4).toFixed(2)} ${(12 + Math.sin(a) * 7.4).toFixed(2)}L${(12 + Math.cos(a) * 9.8).toFixed(2)} ${(12 + Math.sin(a) * 9.8).toFixed(2)}"/>`; }).join("") + `</g>`;
+    case "autumn": return `<g transform="rotate(35 12 12)"><path d="M12 3C18 6.5 18 15 12 19.5 6 15 6 6.5 12 3Z" fill="${T("#d9822b")}"/><path d="M12 5.5V22" stroke="${T("#8c5a2b")}" stroke-width="1.3" stroke-linecap="round"/></g>`;
+    case "winterfest": return `<rect x="4" y="10" width="16" height="11" rx="1.5" fill="${T("#c8202f")}"/><rect x="3" y="7" width="18" height="4" rx="1" fill="${T("#e0484f")}"/><path d="M12 7v14" stroke="${T("#f2c14e")}" stroke-width="2.4"/><path d="M12 7C9 2.5 5.5 4.5 8 7M12 7c3-4.5 6.5-2.5 4 0" fill="none" stroke="${T("#f2c14e")}" stroke-width="1.6"/>`;
+    case "newyear": return `<g ${w.replace("currentColor", T("#f2c14e"))}>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * .785; return `<path d="M${(12 + Math.cos(a) * 3.5).toFixed(2)} ${(12 + Math.sin(a) * 3.5).toFixed(2)}L${(12 + Math.cos(a) * 9).toFixed(2)} ${(12 + Math.sin(a) * 9).toFixed(2)}"/>`; }).join("") + `</g><circle cx="12" cy="12" r="1.8" fill="${T("#e0486b")}"/>`;
+    case "lunar": return `<path d="M12 1.5V4" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="3.6" width="6" height="2" rx=".5" fill="${T("#d6a43a")}"/><ellipse cx="12" cy="11.5" rx="7" ry="6.4" fill="${T("#c8202f")}"/><rect x="9" y="17.2" width="6" height="2" rx=".5" fill="${T("#d6a43a")}"/><path d="M11 19.2h2l.6 3.6h-3.2z" fill="${T("#f2c14e")}"/>`;
+    case "valentine": return `<path d="M12 20.5C4.5 15 3 11 5.2 7.6 7.4 4.6 11 5.6 12 8.4c1-2.8 4.6-3.8 6.8-.8C21 11 19.5 15 12 20.5Z" fill="${T("#e0486b")}"/>`;
+    case "aprilfools": return `<path d="M20 12c-3-4.6-8.5-5-12-1L4 7.6v8.8L8 13c3.5 4 9 3.6 12-1Z" fill="${T("#5aa9d6")}"/><circle cx="16.4" cy="11" r="1.2" fill="#1c1a18"/>`;
+    case "musicday": return `<g fill="${T("#f2c14e")}"><ellipse cx="7.5" cy="18" rx="3.2" ry="2.4" transform="rotate(-20 7.5 18)"/><ellipse cx="17.5" cy="15.5" rx="3.2" ry="2.4" transform="rotate(-20 17.5 15.5)"/><path d="M9.8 17.6V6.4l10-2.6v11.6h-1.8V6.2L11.6 7.9v9.7z"/></g>`;
+    case "halloween": return `<path d="M12 6.2q.4-2.6 2.6-3.4" stroke="${T("#4a6b2c")}" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="8.4" cy="13.6" rx="5" ry="6.4" fill="${T("#d9661f")}"/><ellipse cx="15.6" cy="13.6" rx="5" ry="6.4" fill="${T("#d9661f")}"/><ellipse cx="12" cy="13.6" rx="5" ry="7" fill="${T("#e8742a")}"/><path d="M8.2 11.6l1.8-2 1.6 2zM15.8 11.6l-1.8-2-1.6 2zM7.8 15.2q4.2 3.6 8.4 0l-1.5 1.2-1.4-.9-1.3 1-1.4-1-1.3.9z" fill="#2a160a"/>`;
+  }
+  return "";
+}
+function decorLabel(){
+  const b = $("seasonBtn"); if(!b || !DC.id) return;
+  const name = L("d_" + DC.id) + (DC.id === "newyear" ? " " + decorYear() : "");
+  b.setAttribute("aria-pressed", String(DC.on));
+  b.setAttribute("aria-label", name + " — " + L(DC.on ? "decorHide" : "decorShow"));
+  b.title = name;
+}
+function decorYear(){ const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); }
+function decorBadge(){
+  const b = $("seasonBtn"); if(!b) return;
+  const svg = `<svg viewBox="0 0 24 24" aria-hidden="true">${decorIcon(DC.id)}</svg>`;
+  if(!PIXEL){ b.innerHTML = svg; }
+  else { // pixel icon: the same drawing on a 12 x 12 grid
+    const c = document.createElement("canvas"); c.width = c.height = 12; b.innerHTML = ""; b.appendChild(c);
+    const img = new Image(), col = getComputedStyle(b).color;
+    img.onload = () => { const g = c.getContext("2d"); g.drawImage(img, 0, 0, 12, 12); crisp(g, c); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="color:${col}">${decorIcon(DC.id)}</svg>`);
+  }
+  b.hidden = false; decorLabel();
+}
+function decorApply(){
+  document.documentElement.dataset.decor = DC.on && DC.id ? DC.id : "";
+  if(DC.cv) DC.cv.hidden = !DC.on || DC.rm;
+  if(DC.cv && DC.cv.getContext){ const g = DC.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, DC.cv.width, DC.cv.height); }
+  decorOrnament(); decorLabel();
+  if(DC.on) decorRun();
+}
+function decorSet(id){ // also used to preview a decoration: ?decor=halloween
+  DC.id = DP[id] ? id : decorFor(); DC.nextBurst = 0;
+  decorParticles(); decorBadge(); decorApply();
+}
+function decorInit(){
+  const q = new URLSearchParams(location.search).get("decor");
+  DC.rm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  DC.on = q === "off" ? false : store.get("decor", true);
+  DC.cv = document.createElement("canvas"); DC.cv.id = "decor"; DC.cv.setAttribute("aria-hidden", "true");
+  document.body.prepend(DC.cv); DC.g = DC.cv.getContext("2d");
+  DC.W = innerWidth; DC.H = innerHeight; decorResize();
+  addEventListener("resize", () => { decorResize(); });
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) decorRun(); });
+  $("seasonBtn").addEventListener("click", () => { DC.on = !DC.on; store.set("decor", DC.on); decorApply(); });
+  decorSet(DP[q] ? q : decorFor());
+  // the date can change while the page is open (a holiday starts at midnight)
+  setInterval(() => { if(!DP[q] && decorFor() !== DC.id) decorSet(decorFor()); }, 60000);
+}
+
 /* ---------- state ---------- */
 const S = {world: null, source: null, mode: "daily", country: null, cut: null, pending: null, press: null, grabs: new Map(), practiceA2: null,
   fx: {drop: 1, blade: 1, split: 1, label: 1}, raf: 0, gone: {}, only: 0};
@@ -2359,7 +2753,7 @@ function dropBody(b){
 }
 function trimBodies(){
   while(FL.bodies.length > FLMAX){ // the smallest loose crumbs go first
-    const free = FL.bodies.filter(b => b.held === null); if(!free.length) break;
+    const free = FL.bodies.filter(b => b.held === null && !b.keep); if(!free.length) break;
     dropBody(free.reduce((m, b) => b.area < m.area ? b : m));
   }
 }
@@ -2508,7 +2902,7 @@ function crack(b, Q, th, kick){
 // a hard knock at world point P with impact speed v cracks the body, sometimes twice
 // (a piece simply dropped from the map lands whole; a throw against an edge or another piece breaks it)
 function knock(b, P, n, v, base){
-  if(b.held !== null || v < base || b.area < 2200 || b.gen >= 4 || performance.now() - b.born < 260 || FL.bodies.length >= FLMAX) return;
+  if(b.keep || b.held !== null || v < base || b.area < 2200 || b.gen >= 4 || performance.now() - b.born < 260 || FL.bodies.length >= FLMAX) return;
   const sr = FL.sr; if(!b.out || (sr && P[0] > sr.left - 6 && P[0] < sr.right + 6 && P[1] > sr.top - 6 && P[1] < sr.bottom + 6)) return; // breaks only happen off the map
   if(Math.random() > Math.min(1, (v - base) / 1100 + .3)) return;
   cracks.push({b, P, n, v});
@@ -2643,7 +3037,7 @@ function stepFling(now){
     if(b.gen > 0){ // broken bits: 2.5 s from the break (or from the last throw), the last 0.6 s fading and shrinking away
       const age = (now - b.born) / 1000;
       if(age > SHARD_LIFE - SHARD_FADE){ b.alpha = Math.max(0, (SHARD_LIFE - age) / SHARD_FADE); if(b.alpha <= 0){ dropBody(b); continue; } }
-    } else if(b.rest > 6){ b.alpha -= frame * 1.2; if(b.alpha <= 0){ dropBody(b); continue; } }
+    } else if(b.rest > 6 && !b.keep){ b.alpha -= frame * 1.2; if(b.alpha <= 0){ dropBody(b); continue; } }
     if(b.y - b.R > H + 400) { dropBody(b); continue; }
     placeBody(b);
   }
@@ -2914,6 +3308,7 @@ function applyLanguage(code, user = false){
   const info = langInfo(LANG);
   document.documentElement.lang = info[3];
   document.title = L("name");
+  if(typeof decorLabel === "function") decorLabel();
   const title = $("title"); title.setAttribute("aria-label", L("name"));
   title.querySelectorAll(".t").forEach(s => s.textContent = L("name"));
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = L(el.dataset.i18n));
@@ -2958,6 +3353,7 @@ document.addEventListener("click", e => { if(!$("langMenu").hidden && !e.target.
 if(PIXEL) startIdle();
 applyLanguage(store.get("lang", "en"));
 buildRulers();
+try{ decorInit(); }catch(e){ console.warn(e); }
 new ResizeObserver(() => { resize(); moveBar(); }).observe($("stage"));
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(moveBar);
 if(!store.get("seenHelp", false)){ store.set("seenHelp", true); setTimeout(() => openModal("helpModal"), 900); }

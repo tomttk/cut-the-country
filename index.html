@@ -190,6 +190,8 @@
   /* ---------- "Pixel" theme: chunky pixels, muted palette, a dark workbench ---------- */
   /* ---------- "Adventure" theme: an old chart pinned to the explorer's desk ---------- */
   html[data-theme="adventure"]{
+    --tx-leather:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); --tx-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .06 0 0 0 0 .02 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23g)'/%3E%3C/svg%3E");
+    --tx-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E"); --tx-stains:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 1.4 -.62'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23s)'/%3E%3C/svg%3E");
     --mat:#7a5427; --mat-deep:#1f150e; --print:#ead9b0; --print-dim:rgba(234,217,176,.66); --grid:rgba(234,217,176,.07); --grid-major:rgba(234,217,176,.18);
     --paper:#e7d6ae; --ink:#2a1c12; --ink-soft:#6b5137; --brass:#c49a45; --route:#a3241b;
     --type:"Special Elite","Courier New",Courier,monospace,"Noto Sans","Hiragino Sans","Yu Gothic UI","Malgun Gothic","Microsoft YaHei","PingFang SC",sans-serif;
@@ -199,7 +201,7 @@
   html[data-theme="adventure"] body{
     font-family:var(--type);font-variation-settings:normal;
     background-color:#2a1b11;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .06 0 0 0 0 .02 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(120% 70% at 50% 0%,#4a3020 0%,rgba(42,27,17,0) 60%),radial-gradient(140% 100% at 50% 100%,rgba(10,6,3,.7),rgba(10,6,3,0) 60%);
+    background-image:var(--tx-leather),var(--tx-grain),radial-gradient(120% 70% at 50% 0%,#4a3020 0%,rgba(42,27,17,0) 60%),radial-gradient(140% 100% at 50% 100%,rgba(10,6,3,.7),rgba(10,6,3,0) 60%);
     background-size:240px 240px,cover,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat,no-repeat;
   }
   html[data-theme="adventure"] :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
@@ -212,7 +214,7 @@
     box-shadow:inset 0 1px 0 rgba(255,214,140,.22),inset 0 0 0 3px rgba(0,0,0,.25),0 3px 6px -2px rgba(0,0,0,.7)}
   html[data-theme="adventure"] .round:hover{border-color:var(--brass);background:radial-gradient(circle at 40% 35%,#5a3e29,#2c1d13 75%)}
   html[data-theme="adventure"] #soundBtn[aria-pressed="true"]{border-style:dashed}
-  html[data-theme="adventure"] .langmenu{background:#ecdcb6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");border-radius:2px;font-family:var(--type)}
+  html[data-theme="adventure"] .langmenu{background:#ecdcb6 var(--tx-paper);border-radius:2px;font-family:var(--type)}
   html[data-theme="adventure"] .langmenu button{font-weight:400;border-radius:2px}
   html[data-theme="adventure"] .langmenu button:hover,html[data-theme="adventure"] .langmenu button:focus-visible{background:rgba(122,84,39,.16)}
   html[data-theme="adventure"] .langmenu button[aria-checked="true"]{font-weight:400;text-decoration:underline;text-decoration-color:var(--route);text-underline-offset:4px}
@@ -227,7 +229,7 @@
   html[data-theme="adventure"] .cflag{width:1.25em;border-radius:1px;transform:rotate(-3deg) translateY(-.04em);box-shadow:0 0 0 2px #efe2c2,0 0 0 3px rgba(0,0,0,.4),2px 5px 8px -2px rgba(0,0,0,.7)}
   html[data-theme="adventure"] .ref{font-size:14px}
   html[data-theme="adventure"] .stage{border-radius:2px;background-color:#dcc89c;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 1.4 -.62'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23s)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E"),radial-gradient(closest-side,rgba(255,246,220,.35),rgba(255,246,220,0) 70%),radial-gradient(farthest-corner,rgba(120,74,28,0) 55%,rgba(110,64,22,.42));
+    background-image:var(--tx-stains),var(--tx-paper),radial-gradient(closest-side,rgba(255,246,220,.35),rgba(255,246,220,0) 70%),radial-gradient(farthest-corner,rgba(120,74,28,0) 55%,rgba(110,64,22,.42));
     background-size:cover,300px 300px,100% 100%,100% 100%;
     box-shadow:0 0 0 1px rgba(20,10,4,.6),0 1px 0 2px rgba(234,217,176,.08),0 34px 50px -26px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,240,205,.25),inset 0 0 50px rgba(95,55,18,.35)}
   html[data-theme="adventure"] .stage .tape{position:absolute;width:21%;height:6.2%;background:linear-gradient(180deg,rgba(244,236,212,.78),rgba(226,214,180,.72));box-shadow:0 1px 3px rgba(60,35,10,.3);pointer-events:none;z-index:2;
@@ -237,7 +239,7 @@
   html[data-theme="adventure"] .overlay{color:var(--ink)}
   html[data-theme="adventure"] .blade{animation:needle 2.2s ease-in-out infinite}
   @keyframes needle{0%,100%{transform:rotate(-24deg)}45%{transform:rotate(30deg)}70%{transform:rotate(-8deg)}}
-  html[data-theme="adventure"] .btn{font-family:var(--type);font-weight:400;font-size:15.5px;border-radius:2px;color:var(--ink);background:#e9d8b0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");
+  html[data-theme="adventure"] .btn{font-family:var(--type);font-weight:400;font-size:15.5px;border-radius:2px;color:var(--ink);background:#e9d8b0 var(--tx-paper);
     box-shadow:0 2px 0 #120b06,0 10px 16px -10px rgba(0,0,0,.8)}
   html[data-theme="adventure"] .btn:hover{box-shadow:0 3px 0 #120b06,0 12px 18px -10px rgba(0,0,0,.8)}
   html[data-theme="adventure"] .btn:active{box-shadow:0 1px 0 #120b06}
@@ -247,8 +249,8 @@
   html[data-theme="adventure"] .hint{font-size:14.5px;line-height:1.55}
   html[data-theme="adventure"] .hint kbd{border-color:#9c7632;border-radius:2px}
   html[data-theme="adventure"] .swatch{border-radius:2px;padding:12px 16px 14px;box-shadow:0 2px 0 rgba(0,0,0,.35),0 12px 20px -12px rgba(0,0,0,.85)}
-  html[data-theme="adventure"] .swatch.white{background:#e9d8b0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E")}
-  html[data-theme="adventure"] .swatch.kraft{background:repeating-linear-gradient(45deg,rgba(163,36,27,.3) 0 1.4px,transparent 1.4px 8px),#e2cfa3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E")}
+  html[data-theme="adventure"] .swatch.white{background:#e9d8b0 var(--tx-paper)}
+  html[data-theme="adventure"] .swatch.kraft{background:repeating-linear-gradient(45deg,rgba(163,36,27,.3) 0 1.4px,transparent 1.4px 8px),#e2cfa3 var(--tx-paper)}
   html[data-theme="adventure"] .swatch span{display:none}
   html[data-theme="adventure"] .swatch b{font-family:var(--display);font-weight:400;font-variation-settings:normal;font-size:clamp(28px,7.6vw,40px);line-height:1.1;letter-spacing:.01em}
   html[data-theme="adventure"] .result.show .swatch.white{animation-delay:1.2s}
@@ -264,7 +266,7 @@
   html[data-theme="adventure"] .modal{background:rgba(15,9,4,.62)}
   /* the help and stats sheets are pages of a field notebook */
   html[data-theme="adventure"] .sheet{border-radius:2px;padding:24px 24px 22px 58px;background-color:#ecdfc0;
-    background-image:linear-gradient(90deg,transparent 40px,rgba(163,36,27,.42) 40px,rgba(163,36,27,.42) 41.5px,transparent 41.5px),repeating-linear-gradient(transparent 0 27px,rgba(70,92,116,.2) 27px 28px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");
+    background-image:linear-gradient(90deg,transparent 40px,rgba(163,36,27,.42) 40px,rgba(163,36,27,.42) 41.5px,transparent 41.5px),repeating-linear-gradient(transparent 0 27px,rgba(70,92,116,.2) 27px 28px),var(--tx-paper);
     background-position:0 0,0 22px,0 0;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
   html[data-theme="adventure"] .sheet h2{font-family:var(--display);font-weight:400;font-variation-settings:normal;font-size:26px;letter-spacing:.01em}
   html[data-theme="adventure"] .x{border-color:rgba(42,28,18,.4)}
@@ -1166,7 +1168,10 @@ function advLayers(c){
   if(AD.key !== key){
     const z = cssSize / V, [chart, g] = advCanvas();
     drawGraticule(g, c, z); drawWaterLines(g, c, z);
-    AD.L = {chart, flat: landLayer(c, z, 0, false), a: landLayer(c, z, .3, false), b: landLayer(c, z, .3, true)};
+    const flat = landLayer(c, z, 0, false), [base, bg] = advCanvas();
+    bg.setTransform(1, 0, 0, 1, 0, 0); bg.drawImage(chart, 0, 0); bg.drawImage(flat, 0, 0); // chart and land in one image: one copy per frame
+    AD.L = {chart, base, a: landLayer(c, z, .3, false), b: landLayer(c, z, .3, true)};
+    AD.P = null;
     AD.key = key;
   }
   return AD.L;
@@ -1183,12 +1188,37 @@ function tearLine(cut, seg){
   }
   return pts;
 }
-function tearClip(pts, nx, ny, sign){
-  const k = 3 * V, a = pts[0], b = pts[pts.length - 1];
-  ctx.beginPath(); ctx.moveTo(a[0], a[1]); for(const p of pts) ctx.lineTo(p[0], p[1]);
-  ctx.lineTo(b[0] + nx * k * sign, b[1] + ny * k * sign); ctx.lineTo(a[0] + nx * k * sign, a[1] + ny * k * sign); ctx.closePath(); ctx.clip();
+// each torn half drawn once per cut (clip, pale edge), then only moved and turned while it drifts:
+// clipping along a detailed coastline every frame is what slows phones down
+function pieceSprites(c, cut, Ly, z){
+  const key = c.a2 + "|" + cv.width + "|" + cut.A + "|" + cut.B;
+  if(AD.P && AD.P.key === key) return AD.P;
+  const seg = lineInBox(cut.A, cut.B), tear = seg ? tearLine(cut, seg) : null;
+  const ux = cut.B[0] - cut.A[0], uy = cut.B[1] - cut.A[1], L = Math.hypot(ux, uy), nx = -uy / L, ny = ux / L;
+  const out = {key};
+  for(const [sign, layer] of [[1, Ly.a], [-1, Ly.b]]){
+    const [s, g] = advCanvas();
+    g.save();
+    if(tear) tearClip(tear, nx, ny, sign, g); else { halfPlane(cut.A, cut.B, sign, g); g.clip(); }
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(layer, 0, 0); g.restore();
+    if(tear){ // the pale core of the paper shows along the tear
+      countryPath(c, g); g.clip("evenodd");
+      const line = () => { g.beginPath(); g.moveTo(tear[0][0], tear[0][1]); for(let i = 1; i < tear.length; i++) g.lineTo(tear[i][0], tear[i][1]); };
+      g.strokeStyle = AC.torn; g.lineWidth = 6 / z; line(); g.stroke();
+      g.strokeStyle = "rgba(122,84,39,.45)"; g.lineWidth = .8 / z; g.setLineDash([1 / z, 2.5 / z]);
+      g.translate(nx * sign * 2.6 / z, ny * sign * 2.6 / z); line(); g.stroke(); g.setLineDash([]);
+    }
+    g.restore();
+    out[sign] = s;
+  }
+  return AD.P = out;
 }
-function polyline(pts){ ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for(let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); }
+function tearClip(pts, nx, ny, sign, g = ctx){
+  const k = 3 * V, a = pts[0], b = pts[pts.length - 1];
+  g.beginPath(); g.moveTo(a[0], a[1]); for(const p of pts) g.lineTo(p[0], p[1]);
+  g.lineTo(b[0] + nx * k * sign, b[1] + ny * k * sign); g.lineTo(a[0] + nx * k * sign, a[1] + ny * k * sign); g.closePath(); g.clip();
+}
+
 // a small propeller plane seen from above, pointing along +x
 function plane(P, ang, z, spin){
   const u = 16 / z;
@@ -1219,19 +1249,36 @@ function brassHandle(P, z, active){
 }
 function routeDash(z){ ctx.setLineDash([10 / z, 7 / z]); ctx.lineWidth = 3 / z; ctx.strokeStyle = AC.route; }
 // luggage tag carrying a share of the country
+const TAGS = new Map();
 function luggageTag(x, y, txt, tilt, alpha, sc){
-  ctx.font = `21px Bevan, Rockwell, Georgia, serif`;
-  const w = ctx.measureText(txt).width + 46, h = 34, n = 10;
+  const key = txt + "|" + dpr + "|" + (document.fonts && document.fonts.check ? document.fonts.check("21px Bevan") : "");
+  let t = TAGS.get(key);
+  if(!t){
+    if(TAGS.size > 40) TAGS.clear();
+    const m = document.createElement("canvas").getContext("2d"); m.font = `21px Bevan, Rockwell, Georgia, serif`;
+    const w = m.measureText(txt).width + 46, pad = 34, W = w + pad * 2, H = 34 + pad * 2;
+    const c = document.createElement("canvas"); c.width = Math.ceil(W * dpr); c.height = Math.ceil(H * dpr);
+    const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, W / 2 * dpr, H / 2 * dpr);
+    drawTag(txt, g);
+    t = {c, W, H}; TAGS.set(key, t);
+  }
   ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(tilt); ctx.globalAlpha = alpha;
-  ctx.strokeStyle = "#efe4c8"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-w / 2 + 12, 0); ctx.bezierCurveTo(-w / 2 - 6, -4, -w / 2 - 10, -h / 2 - 8, -w / 2 - 22, -h / 2 - 14); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2 + n); ctx.lineTo(-w / 2 + n, -h / 2); ctx.lineTo(w / 2 - 3, -h / 2); ctx.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + 3);
-  ctx.lineTo(w / 2, h / 2 - 3); ctx.quadraticCurveTo(w / 2, h / 2, w / 2 - 3, h / 2); ctx.lineTo(-w / 2 + n, h / 2); ctx.lineTo(-w / 2, h / 2 - n); ctx.closePath();
-  ctx.shadowColor = "rgba(20,10,2,.5)"; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4; ctx.fillStyle = AC.tag; ctx.fill();
-  ctx.shadowColor = "transparent"; ctx.strokeStyle = AC.tagEdge; ctx.lineWidth = 1; ctx.stroke();
-  ctx.fillStyle = "#c6a465"; ctx.beginPath(); ctx.arc(-w / 2 + 12, 0, 5.5, 0, TAU); ctx.fill();
-  ctx.fillStyle = "#2a1c12"; ctx.beginPath(); ctx.arc(-w / 2 + 12, 0, 2.6, 0, TAU); ctx.fill();
-  ctx.fillStyle = "#2a1c12"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, 9, 2);
+  ctx.drawImage(t.c, -t.W / 2, -t.H / 2, t.W, t.H);
   ctx.restore();
+}
+function drawTag(txt, g){
+  g.font = `21px Bevan, Rockwell, Georgia, serif`;
+  const w = g.measureText(txt).width + 46, h = 34, n = 10;
+  g.save();
+  g.strokeStyle = "#efe4c8"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(-w / 2 + 12, 0); g.bezierCurveTo(-w / 2 - 6, -4, -w / 2 - 10, -h / 2 - 8, -w / 2 - 22, -h / 2 - 14); g.stroke();
+  g.beginPath(); g.moveTo(-w / 2, -h / 2 + n); g.lineTo(-w / 2 + n, -h / 2); g.lineTo(w / 2 - 3, -h / 2); g.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + 3);
+  g.lineTo(w / 2, h / 2 - 3); g.quadraticCurveTo(w / 2, h / 2, w / 2 - 3, h / 2); g.lineTo(-w / 2 + n, h / 2); g.lineTo(-w / 2, h / 2 - n); g.closePath();
+  g.shadowColor = "rgba(20,10,2,.5)"; g.shadowBlur = 9; g.shadowOffsetY = 4; g.fillStyle = AC.tag; g.fill();
+  g.shadowColor = "transparent"; g.strokeStyle = AC.tagEdge; g.lineWidth = 1; g.stroke();
+  g.fillStyle = "#c6a465"; g.beginPath(); g.arc(-w / 2 + 12, 0, 5.5, 0, TAU); g.fill();
+  g.fillStyle = "#2a1c12"; g.beginPath(); g.arc(-w / 2 + 12, 0, 2.6, 0, TAU); g.fill();
+  g.fillStyle = "#2a1c12"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 9, 2);
+  g.restore();
 }
 
 function drawAdventure(){
@@ -1246,11 +1293,9 @@ function drawAdventure(){
   const d = easeOut(fx.drop), lift = 1 - d;
   ctx.globalAlpha = Math.min(1, fx.drop * 2.2);
   ctx.translate(V / 2, V / 2); ctx.scale(1 + .03 * lift, 1 + .03 * lift); ctx.translate(-V / 2, -V / 2);
-  if(!S.only) ctx.drawImage(Ly.chart, 0, 0, V, V);
-
   const cut = S.cut;
   if(!cut || fx.split === 0){
-    ctx.drawImage(Ly.flat, 0, 0, V, V);
+    ctx.drawImage(Ly.base, 0, 0, V, V);
     ctx.globalAlpha = 1;
     if(cut){ // the plane flies the route across the map
       const seg = lineInBox(cut.A, cut.B); if(seg){
@@ -1274,24 +1319,18 @@ function drawAdventure(){
   }
 
   // the map tears along the route and the halves drift apart
+  if(!S.only) ctx.drawImage(Ly.chart, 0, 0, V, V);
   const s = easeBack(fx.split), gap = 16 * s;
   const ux = cut.B[0] - cut.A[0], uy = cut.B[1] - cut.A[1], L = Math.hypot(ux, uy), nx = -uy / L, ny = ux / L;
   const seg = lineInBox(cut.A, cut.B);
   if(seg && !S.only){ routeDash(z); ctx.globalAlpha = .8; ctx.beginPath(); ctx.moveTo(seg[0][0], seg[0][1]); ctx.lineTo(seg[1][0], seg[1][1]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
-  const tear = seg ? tearLine(cut, seg) : null;
-  for(const [sign, layer, ce, turn] of [[1, Ly.a, cut.cA, -1], [-1, Ly.b, cut.cB, 1]]){
+  const P = pieceSprites(c, cut, Ly, z);
+  for(const [sign, ce, turn] of [[1, cut.cA, -1], [-1, cut.cB, 1]]){
     if(!ce || S.gone[sign] || (S.only && S.only !== sign)) continue;
     ctx.save();
     ctx.translate(nx * gap * sign, ny * gap * sign);
     ctx.translate(ce[0], ce[1]); ctx.rotate(turn * .028 * s); ctx.translate(-ce[0], -ce[1]);
-    if(tear) tearClip(tear, nx, ny, sign); else { halfPlane(cut.A, cut.B, sign); ctx.clip(); }
-    ctx.drawImage(layer, 0, 0, V, V);
-    if(tear){ // the pale core of the paper shows along the tear
-      countryPath(c); ctx.clip("evenodd");
-      ctx.strokeStyle = AC.torn; ctx.lineWidth = 6 / z; polyline(tear); ctx.stroke();
-      ctx.strokeStyle = "rgba(122,84,39,.45)"; ctx.lineWidth = .8 / z; ctx.setLineDash([1 / z, 2.5 / z]);
-      ctx.save(); ctx.translate(nx * sign * 2.6 / z, ny * sign * 2.6 / z); polyline(tear); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
-    }
+    ctx.drawImage(P[sign], 0, 0, V, V);
     ctx.restore();
   }
   const lt = fx.label; if(lt <= 0 || S.only) return;
@@ -1378,7 +1417,27 @@ function roseSvg(cx, cy, r){
     `<g stroke="#4a3522" stroke-width=".12" stroke-linejoin="round">${star}</g><circle cx="${cx}" cy="${cy}" r="${r * .07}" fill="#a3241b"/>` +
     `<text x="${cx}" y="${cy - r * 1.18}" text-anchor="middle" font-size="${r * .34}" fill="#4a3522" font-family="Special Elite, Courier New, monospace">N</text>`};
 }
+// The paper and leather textures are SVG noise filters. Phones repaint those filters whenever an element
+// changes size (the page grows when the result appears), which stalls the animation: paint each one once
+// into an image and use that instead.
+function bakeTextures(){
+  const root = document.documentElement, cs = getComputedStyle(root);
+  for(const name of ["--tx-leather", "--tx-grain", "--tx-paper", "--tx-stains"]){
+    const v = cs.getPropertyValue(name).trim(), m = v.match(/^url\(\s*"(data:image\/svg\+xml,.*)"\s*\)$/s);
+    if(!m) continue;
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const w = img.naturalWidth || 300, h = img.naturalHeight || 300, c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        root.style.setProperty(name, `url("${c.toDataURL("image/png")}")`);
+      }catch(e){} // a browser that will not hand the pixels back keeps the SVG
+    };
+    img.src = m[1];
+  }
+}
 function setupAdventure(){
+  bakeTextures();
   const a = roseSvg(12.5, 87.5, 7.2), b = roseSvg(85.5, 20, 4.6);
   const guides = document.querySelector(".guides");
   guides.setAttribute("preserveAspectRatio", "xMidYMid meet");
@@ -1565,6 +1624,8 @@ function stepPart(p, dt){
 function decorFrame(now){
   DC.raf = 0;
   if(!DC.on || DC.rm || document.hidden || !DC.id) return;
+  // while a cut plays, every other frame is skipped so the map gets the time
+  if(now < (DC.busyUntil || 0) && (DC.skip = !DC.skip)){ DC.raf = requestAnimationFrame(decorFrame); return; }
   const dt = Math.min(.05, (now - (DC.last || now)) / 1000); DC.last = now;
   const g = DC.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, DC.cv.width, DC.cv.height);
   g.setTransform(DC.sc, 0, 0, DC.sc, 0, 0); g.lineCap = "round"; g.lineJoin = "round";
@@ -1582,7 +1643,7 @@ function decorFrame(now){
 function decorResize(){
   if(!DC.cv) return;
   DC.W = innerWidth; DC.H = innerHeight;
-  const r = (Math.min(2, window.devicePixelRatio || 1));
+  const r = (Math.min(1.5, window.devicePixelRatio || 1)); // soft little shapes: no need for full phone resolution
   DC.cv.width = Math.max(1, Math.round(DC.W * r)); DC.cv.height = Math.max(1, Math.round(DC.H * r)); DC.sc = r;
   decorParticles(); decorOrnament();
 }
@@ -1758,12 +1819,17 @@ const clamp01 = t => Math.max(0, Math.min(1, t));
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeBack = t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-function play(spec){
+// the clock starts on the first frame actually shown, so a slow first frame (a phone busy laying out
+// the page) delays the animation instead of skipping its beginning; onStart runs on that frame
+function play(spec, onStart){
   cancelAnimationFrame(S.raf);
-  if(RM){ spec.forEach(s => S.fx[s.key] = 1); draw(); return; }
+  if(RM){ spec.forEach(s => S.fx[s.key] = 1); draw(); if(onStart) onStart(); return; }
   spec.forEach(s => S.fx[s.key] = 0);
-  const t0 = performance.now();
+  let t0 = null, warm = false;
   const step = now => {
+    // the first frame paints the page changes (often the slow one); the clock starts on the next
+    if(!warm){ warm = true; draw(); S.raf = requestAnimationFrame(step); return; }
+    if(t0 === null){ t0 = now; if(onStart) onStart(); }
     let busy = false;
     for(const s of spec){ const t = clamp01((now - t0 - s.delay) / s.dur); S.fx[s.key] = t; if(t < 1) busy = true; }
     draw(); if(busy) S.raf = requestAnimationFrame(step);
@@ -1862,7 +1928,7 @@ SFX.setMuted(SFX.muted);
 /* ---------- drawing ---------- */
 
 function resize(){
-  const r = $("stage").getBoundingClientRect(); cssSize = r.width; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const r = $("stage").getBoundingClientRect(); cssSize = r.width; dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(cssSize * dpr); cv.height = Math.round(cssSize * dpr); draw();
 }
 function countryPath(c, g = ctx){
@@ -2514,7 +2580,7 @@ document.addEventListener("keydown", e => { if(e.key !== "Escape") unlockAudio()
 
 function withCentroids(cut){
   cut.cA = pieceCentroid(S.country, cut.A, cut.B, 1); cut.cB = pieceCentroid(S.country, cut.A, cut.B, -1);
-  cut.ideal = cut.gap > 5 ? idealLine(S.country, cut.A, cut.B) : null;
+  cut.ideal = undefined; // worked out when first drawn, after the plane has crossed (see drawIdeal)
   return cut;
 }
 // the line parallel to the cut that splits the country 50 / 50, found by bisection along the normal
@@ -2523,13 +2589,15 @@ function idealLine(c, A, B){
   const f = t => splitCountry(c, [A[0] + nx * t, A[1] + ny * t], [B[0] + nx * t, B[1] + ny * t]).pos - 50;
   let lo = -1.5 * V, hi = 1.5 * V, flo = f(lo);
   if(flo * f(hi) > 0) return null;
-  for(let i = 0; i < 40; i++){ const m = (lo + hi) / 2, fm = f(m); if(fm * flo > 0){ lo = m; flo = fm; } else hi = m; }
+  for(let i = 0; i < 24; i++){ const m = (lo + hi) / 2, fm = f(m); if(fm * flo > 0){ lo = m; flo = fm; } else hi = m; }
   const t = (lo + hi) / 2;
   return [[A[0] + nx * t, A[1] + ny * t], [B[0] + nx * t, B[1] + ny * t]];
 }
 // drawn after a miss, over the pieces, in the style of each version
 function drawIdeal(t){
-  const c = S.cut; if(!c || !c.ideal || t <= 0 || S.only) return;
+  const c = S.cut; if(!c || t <= 0 || S.only) return;
+  if(c.ideal === undefined) c.ideal = c.gap > 5 ? idealLine(S.country, c.A, c.B) : null;
+  if(!c.ideal) return;
   const seg = lineInBox(c.ideal[0], c.ideal[1]); if(!seg) return;
   const z = cssSize / V, P = [seg[0][0] * z, seg[0][1] * z], Q = [seg[1][0] * z, seg[1][1] * z], e = easeOut(clamp01(t * 1.2));
   const R = [P[0] + (Q[0] - P[0]) * e, P[1] + (Q[1] - P[1]) * e];
@@ -2555,10 +2623,13 @@ function commitCut(A, B, r){
   if(S.mode === "daily"){
     const rec = dailyRecords(); rec[todayIndex()] = {a2: S.country.a2, pos: r.pos, gap, line: [A, B]}; store.set("daily", rec);
   }
-  SFX.cut(); SFX.verdict(tier(gap).k, (1.3)); SFX.clink(tier(gap).k, (1.62));
-
-  play([{key: "blade", delay: 0, dur: 760}, {key: "split", delay: 790, dur: 640}, {key: "label", delay: 1180, dur: 380}]);
+  // the heavy work first (the torn halves, the result below the map), then the animation and its sounds together
+  try{ pieceSprites(S.country, S.cut, advLayers(S.country), cssSize / V); }catch(e){}
   showResult();
+  const sounds = () => { SFX.cut(); SFX.verdict(tier(gap).k, (1.3)); SFX.clink(tier(gap).k, (1.62)); };
+
+  play([{key: "blade", delay: 0, dur: 760}, {key: "split", delay: 790, dur: 640}, {key: "label", delay: 1180, dur: 380}], sounds);
+  if(typeof DC !== "undefined") DC.busyUntil = performance.now() + 1800; // the decorations go easy while the cut plays
 }
 
 /* ---------- medals: trophy, gold, silver, bronze (a miss gets none) ---------- */

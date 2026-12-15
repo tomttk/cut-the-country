@@ -25,7 +25,7 @@ Only one cut counts per day. Every player gets the same country, and a new one a
 - **Today's country**: one cut per day, with a result you can share without revealing the country (the medal emoji and the two shares).
 - **Practice**: random countries, as many as you like. After a cut, a click or tap on an empty part of the map moves on to another country.
 - **Medals**: the medal drops in next to the verdict with a small metallic clink. The statistics show your medal count, and the help shows the scale.
-- **Missed cuts**: no medal, but something to learn from. The line parallel to yours that would have split the country 50 / 50 is drawn on the map, the result says how many points short of bronze you were, and you get a consolation prize in the style of the version (a plaster, a broken pixel heart, a cracked compass).
+- **Missed cuts**: no medal, but something to learn from. The line parallel to yours that would have split the country 50 / 50 is drawn on the map, the result says how many points short of bronze you were, and you get a cracked compass as a consolation prize.
 - **Statistics**: days played, average gap, best gap, current streak, and the medal count.
 - **Throwing the pieces**: once the result is shown, grab either half of the country with the mouse or a finger and throw it anywhere in the window. Pieces fall, spin, bounce off the window edges and off each other.
   - A hard knock tears a piece in two along a ragged line, with a few paper crumbs; a very hard one breaks it again. A piece simply dropped lands whole.
@@ -38,13 +38,9 @@ Only one cut counts per day. Every player gets the same country, and a new one a
 - **Sound**, generated in the browser: a propeller plane crossing the map and paper tearing on every cut, a short tune that depends on your rating (brass and timpani for a perfect cut, a rolling boulder for a miss), and thuds, whooshes and cracks when you throw the pieces. The speaker button or the M key mutes it.
 - **Accessibility**: menus work with the keyboard, medals are told apart by shape and name as well as colour, and animations are reduced when the system asks for it.
 
-## Visual styles
+## Look
 
-The game exists in three visual styles that share the same code:
-
-- **Adventure** (this repository): an antique chart taped to a leather desk, with compass roses, rhumb lines, the real meridians and parallels of the day's country, engraved water lines along the coast, a red dashed route, luggage tags for the results and a field notebook for the help.
-- **Workshop**: paper cut-outs on a green cutting mat.
-- **Pixel**: pixel art in the colours of the day's country, with small crowds waving its flag.
+An antique chart taped to a leather desk, with compass roses, rhumb lines, the real meridians and parallels of the day's country, engraved water lines along the coast, a red dashed route, luggage tags for the results and a field notebook for the help.
 
 ## Seasons and holidays
 
@@ -62,7 +58,7 @@ The game exists in three visual styles that share the same code:
 | World Music Day | 21 June | Rising notes, a stave across the map |
 | Halloween | 24 to 31 October | Bats, embers, pumpkins, a cobweb |
 
-Seasons are reversed in the southern hemisphere, guessed from the time zone. Decorations follow each visual style: pixelated in Pixel, aged ink colours in Adventure. They stay still when the system asks for reduced motion. To preview one, add `?decor=` and its name to the address, for example `?decor=halloween` (names: winter, spring, summer, autumn, winterfest, newyear, lunar, valentine, aprilfools, musicday, halloween), or `?decor=off` to hide them.
+Seasons are reversed in the southern hemisphere, guessed from the time zone. Decorations are drawn in the aged ink colours of the chart. They stay still when the system asks for reduced motion. To preview one, add `?decor=` and its name to the address, for example `?decor=halloween` (names: winter, spring, summer, autumn, winterfest, newyear, lunar, valentine, aprilfools, musicday, halloween), or `?decor=off` to hide them.
 
 ## Languages
 
@@ -98,5 +94,5 @@ This game was vibe coded: I described what I wanted, played each version and ask
 ## Credits
 
 - Country outlines: [amCharts geodata](https://github.com/amcharts/amcharts5-geodata) (freeware licence with attribution), [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas), [Apache ECharts](https://echarts.apache.org/).
-- Fonts, via Google Fonts: [Bevan](https://fonts.google.com/specimen/Bevan) and [Special Elite](https://fonts.google.com/specimen/Special+Elite) (Adventure), [Archivo](https://fonts.google.com/specimen/Archivo) (Workshop and Pixel figures), [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) (Pixel).
+- Fonts, via Google Fonts: [Bevan](https://fonts.google.com/specimen/Bevan) and [Special Elite](https://fonts.google.com/specimen/Special+Elite).
 - Inspired by daily games such as Cutle, Worldle and Globle.

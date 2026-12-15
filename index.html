@@ -91,7 +91,6 @@
     background-size:10% 10%,10% 10%,2.5% 2.5%,2.5% 2.5%;background-position:-1px -1px;
     box-shadow:0 0 0 1px rgba(0,0,0,.18),0 24px 40px -28px rgba(0,0,0,.7)}
   .guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .ruler{position:absolute;font-size:10px;font-weight:600;color:var(--print-dim);font-variant-numeric:tabular-nums;pointer-events:none;font-variation-settings:"wdth" 80}
   canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
   canvas.locked{cursor:default}
   .overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-size:15px;color:var(--print);pointer-events:none}
@@ -155,7 +154,6 @@
   canvas.flung{position:fixed;left:0;top:0;z-index:40;transform-origin:50% 50%;touch-action:none;cursor:grab;will-change:transform}
   canvas.flung.held{cursor:grabbing}
   canvas.chips{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:41;pointer-events:none}
-  html[data-theme="pixel"] canvas.flung{image-rendering:pixelated}
   .countdown b{color:var(--print);font-variant-numeric:tabular-nums;font-weight:700}
   .copybox{width:100%;margin-top:12px;font:14px Archivo,sans-serif;border-radius:3px;border:0;background:var(--paper);color:var(--ink);padding:10px;display:none}
 
@@ -190,57 +188,6 @@
   /* very small phones: the four buttons get their own row above the tabs, whatever the language */
   @media (max-width:374px){.tools{order:-1;flex-basis:100%;justify-content:flex-end;margin:0 0 2px;padding:0;gap:8px}.modes{margin-top:18px}}
   /* ---------- "Pixel" theme: chunky pixels, muted palette, a dark workbench ---------- */
-  html[data-theme="pixel"]{
-    --mat:#2c4a4b; --mat-deep:#1e2326; --print:#ece4cf; --print-dim:rgba(236,228,207,.64); --grid:rgba(236,228,207,.06); --grid-major:rgba(236,228,207,.15);
-    --paper:#ece4cf; --kraft:#c99d63; --ink:#1a1816; --ink-soft:#5a5248; --gold:#d8b25a;
-    background:#1e2326;
-  }
-  html[data-theme="pixel"] body{
-    font-family:"Pixelify Sans","Courier New",monospace,"Noto Sans","Hiragino Sans","Microsoft YaHei",sans-serif;
-    background-color:#1e2326;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231e2326'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%2329302f'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23252b2c'/%3E%3C/svg%3E");
-    background-size:24px 24px;image-rendering:pixelated;
-  }
-  html[data-theme="pixel"] :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:0}
-  html[data-theme="pixel"] .title{font-family:"Pixelify Sans","Courier New",monospace;font-weight:700;font-variation-settings:normal;letter-spacing:0;font-size:clamp(34px,8.6vw,54px);line-height:1}
-  html[data-theme="pixel"] .title .t2{animation-name:slice-px}
-  @keyframes slice-px{from{transform:none}to{transform:translate(4px,4px)}}
-  html[data-theme="pixel"] .round{border-radius:0;border:3px solid var(--print-dim);box-shadow:3px 3px 0 #101314}
-  html[data-theme="pixel"] .round:hover{border-color:var(--print);background:rgba(236,228,207,.08)}
-  html[data-theme="pixel"] #soundBtn[aria-pressed="true"]{border-style:dotted}
-  html[data-theme="pixel"] .lflag{border-radius:0;box-shadow:0 0 0 2px var(--ink)}
-  html[data-theme="pixel"] .mode{font-variation-settings:normal;font-weight:600}
-  html[data-theme="pixel"] .mode-bar{background:var(--gold);border-radius:0;height:4px}
-  html[data-theme="pixel"] .cflag{border-radius:0;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px #101314}
-  html[data-theme="pixel"] .country{font-variation-settings:normal;font-weight:700;letter-spacing:0}
-  html[data-theme="pixel"] .stage{border-radius:0;box-shadow:0 0 0 4px #121516,8px 8px 0 4px rgba(6,8,9,.55);
-    background-image:linear-gradient(var(--grid-major) 2px,transparent 2px),linear-gradient(90deg,var(--grid-major) 2px,transparent 2px);background-size:12.5% 12.5%}
-  html[data-theme="pixel"] .guides,html[data-theme="pixel"] #rulers{display:none}
-  html[data-theme="pixel"] canvas{image-rendering:pixelated}
-  html[data-theme="pixel"] .blade circle{stroke:var(--gold)}
-  html[data-theme="pixel"] .btn{border-radius:0;border:3px solid var(--ink);box-shadow:4px 4px 0 #101314;font-weight:700}
-  html[data-theme="pixel"] .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #101314}
-  html[data-theme="pixel"] .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #101314}
-  html[data-theme="pixel"] .btn.line{border-color:var(--print-dim)}
-  html[data-theme="pixel"] .btn.cut{background:var(--gold);color:var(--ink)}
-  html[data-theme="pixel"] .swatch{border-radius:0;border:3px solid var(--ink);box-shadow:5px 5px 0 #101314}
-  html[data-theme="pixel"] .swatch.kraft{background:var(--pieceB,#c99d63);color:var(--pieceBText,#1a1816)}
-  html[data-theme="pixel"] .swatch span{display:none}
-  html[data-theme="pixel"] .swatch b{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:normal;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  html[data-theme="pixel"] .verdict strong{font-variation-settings:normal}
-  html[data-theme="pixel"] .hint kbd{border-radius:0}
-  html[data-theme="pixel"] .toast{border-radius:0;border:3px solid var(--ink);box-shadow:5px 5px 0 #101314;transform:translate(-50%,16px)}
-  html[data-theme="pixel"] .toast.show{transform:translate(-50%,0)}
-  html[data-theme="pixel"] .sheet{border-radius:0;border:4px solid var(--ink);box-shadow:8px 8px 0 #0b0d0e;animation-name:sheet-px}
-  @keyframes sheet-px{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  html[data-theme="pixel"] .sheet h2{font-variation-settings:normal;font-weight:700}
-  html[data-theme="pixel"] .x{border-radius:0;border:3px solid var(--ink)}
-  html[data-theme="pixel"] .stat b{font-variation-settings:normal}
-  html[data-theme="pixel"] .bar > i{background:var(--mat);border-radius:0}
-  html[data-theme="pixel"] .langmenu{border-radius:0;border:3px solid var(--ink);box-shadow:6px 6px 0 #0b0d0e}
-  html[data-theme="pixel"] .langmenu button{border-radius:0}
-  html[data-theme="pixel"] .copybox{border-radius:0}
-  html[data-theme="pixel"] footer{border-top:2px dashed var(--grid-major)}
   /* ---------- "Adventure" theme: an old chart pinned to the explorer's desk ---------- */
   html[data-theme="adventure"]{
     --mat:#7a5427; --mat-deep:#1f150e; --print:#ead9b0; --print-dim:rgba(234,217,176,.66); --grid:rgba(234,217,176,.07); --grid-major:rgba(234,217,176,.18);
@@ -283,7 +230,6 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 1.4 -.62'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23s)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E"),radial-gradient(closest-side,rgba(255,246,220,.35),rgba(255,246,220,0) 70%),radial-gradient(farthest-corner,rgba(120,74,28,0) 55%,rgba(110,64,22,.42));
     background-size:cover,300px 300px,100% 100%,100% 100%;
     box-shadow:0 0 0 1px rgba(20,10,4,.6),0 1px 0 2px rgba(234,217,176,.08),0 34px 50px -26px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,240,205,.25),inset 0 0 50px rgba(95,55,18,.35)}
-  html[data-theme="adventure"] #rulers{display:none}
   html[data-theme="adventure"] .stage .tape{position:absolute;width:21%;height:6.2%;background:linear-gradient(180deg,rgba(244,236,212,.78),rgba(226,214,180,.72));box-shadow:0 1px 3px rgba(60,35,10,.3);pointer-events:none;z-index:2;
     clip-path:polygon(2% 8%,6% 0,11% 9%,15% 0,100% 0,97% 30%,100% 55%,96% 78%,100% 100%,0 100%,4% 70%,0 40%)}
   html[data-theme="adventure"] .stage .tape.tl{left:-4%;top:2.2%;transform:rotate(-38deg)}
@@ -309,9 +255,6 @@
   html[data-theme="adventure"] .result.show .swatch.kraft{animation-delay:1.3s}
   html[data-theme="adventure"] .result.show .verdict{animation-delay:1.4s}
   html[data-theme="adventure"] .result.show .medal{animation-delay:1.4s}
-  html[data-theme="pixel"] .medal{width:44px;image-rendering:pixelated;filter:drop-shadow(3px 3px 0 #101314)}
-  html[data-theme="pixel"] .result.show .medal{animation-name:medal-px;animation-timing-function:steps(6)}
-  @keyframes medal-px{0%{opacity:0;transform:translateY(-24px)}50%{opacity:1;transform:translateY(3px)}75%{transform:translateY(-3px)}100%{transform:none}}
   html[data-theme="adventure"] .result.show .actions,html[data-theme="adventure"] .result.show .countdown{animation-delay:1.55s}
   html[data-theme="adventure"] .result.show .tapnext{animation-delay:1.7s}
   html[data-theme="adventure"] .verdict strong{font-family:var(--display);font-weight:400;font-variation-settings:normal;font-size:25px;letter-spacing:.01em}
@@ -332,18 +275,15 @@
   html[data-theme="adventure"] .bar > i{background:repeating-linear-gradient(90deg,var(--route) 0 7px,rgba(163,36,27,.55) 7px 9px);border-radius:0}
   /* ---------- seasons and holidays ---------- */
   #decor{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
-  html[data-theme="pixel"] #decor{image-rendering:pixelated}
   .wrap{position:relative;z-index:1}
   header{position:relative}
   .season{position:absolute;top:0;right:0}
   header > div{padding-right:50px}
   .season svg,.season canvas{width:24px;height:24px;display:block}
-  html[data-theme="pixel"] .season canvas{image-rendering:pixelated}
   .season[aria-pressed="false"] > *{opacity:.45;filter:grayscale(1)}
   .season[aria-pressed="false"]::after{content:"";position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-45deg);opacity:.8}
   .stage .ornament{position:absolute;inset:0;pointer-events:none;z-index:3}
   .ornament svg,.ornament canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  html[data-theme="pixel"] .ornament canvas{image-rendering:pixelated}
   .ornament .bulb{animation:bulb 1.6s steps(1) infinite}
   @keyframes bulb{50%{opacity:.3}}
   .ornament .lantern{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate}
@@ -400,7 +340,6 @@
         <path d="M0 100 57.7 0M100 100 42.3 0" stroke-dasharray=".4 1.6" vector-effect="non-scaling-stroke"/>
       </g>
     </svg>
-    <div id="rulers"></div>
     <canvas id="cv" data-i18n-aria="canvas"></canvas>
     <div class="overlay" id="overlay">
       <div>
@@ -484,7 +423,7 @@ function regionName(a2, fallback){
 }
 function flagOf(a2){ return /^[A-Z]{2}$/.test(a2) ? String.fromCodePoint(...[...a2].map(c => 127397 + c.charCodeAt(0))) : ""; }
 const fmt = (x, d = 1) => x.toLocaleString(locale(), {minimumFractionDigits: d, maximumFractionDigits: d});
-const fmtMax = x => x.toLocaleString(locale(), {maximumFractionDigits: 2});
+
 const pct = x => { try{ return new Intl.NumberFormat(locale(), {style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1}).format(x / 100); }catch(e){ return fmt(x) + " %"; } };
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200); }
 function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -666,7 +605,6 @@ function pieceCentroid(c, A, B, sign){
     const w = Math.abs(a); sx += cx * w; sy += cy * w; sw += w; }
   return sw ? [sx / sw, sy / sw] : null;
 }
-
 
 /* ---------- languages ---------- */
 // [code, flag, native name, locale used for numbers and country names]
@@ -1092,13 +1030,6 @@ function L(key, vars = {}, count, fractionDigits = 0){
 }
 
 /* ---------- "Pixel" theme: chunky pixels, little people dressed in the colours of the day's country ---------- */
-const THEME = "adventure", PIXEL = THEME === "pixel", ADV = THEME === "adventure";
-const RC = {
-  parch: "#ece4cf", parchShade: "#d9cfb5", ink: "#1a1816", gold: "#d8b25a", mat: "#2c4a4b",
-  steel: "#a2aab1", steelHi: "#e6eaed", steelLo: "#5d656c", handle: "#cfa64a", handleLo: "#9c7a30", wood: "#6b4a2b",
-  line: "rgba(236,228,207,.55)"
-};
-const SKINS = ["#f1c9a5", "#d9a273", "#b97c50", "#8d5a37", "#5f3b22"];
 
 // Flag colours per country, for the little people, the pins and the coloured half.
 // Layouts for an 8×5 pixel flag: h horizontal stripes, v vertical stripes, d field with a centre block,
@@ -1106,44 +1037,6 @@ const SKINS = ["#f1c9a5", "#d9a273", "#b97c50", "#8d5a37", "#5f3b22"];
 const FLAG_DATA = `FR v 0055A4 FFFFFF EF4135|ES h AA151B F1BF00 AA151B|PT v 006600 FF0000 FF0000|IT v 009246 FFFFFF CE2B37|DE h 000000 DD0000 FFCE00|GB x 012169 FFFFFF C8102E|IE v 169B62 FFFFFF FF883E|IS n 02529C DC1E35|NO n BA0C2F 00205B|SE n 006AA7 FECC02|FI n FFFFFF 002F6C|DK n C8102E FFFFFF|NL h AE1C28 FFFFFF 21468B|BE v 000000 FDDA24 EF3340|CH s DA291C FFFFFF|AT h ED2939 FFFFFF ED2939|PL h FFFFFF DC143C|CZ t FFFFFF D7141A 11457E|SK h FFFFFF 0B4EA2 EE1C25|HU h CD2A3E FFFFFF 436F4D|RO v 002B7F FCD116 CE1126|BG h FFFFFF 00966E D62612|GR h 0D5EAF FFFFFF 0D5EAF FFFFFF 0D5EAF|HR h FF0000 FFFFFF 171796|BA d 002395 FECB00|RS h C6363C 0C4076 FFFFFF|AL d E41E20 000000|MK d D20000 FFE600|SI h FFFFFF 005DA4 ED1C24|ME d C40308 D4AF3A|UA h 0057B7 FFD700|BY h C8313E C8313E 4AA657|LT h FDB913 006A44 C1272D|LV h 9E3039 FFFFFF 9E3039|EE h 0072CE 000000 FFFFFF|MD v 0046AE FFD200 CC092F|TR d E30A17 FFFFFF|RU h FFFFFF 0039A6 D52B1E|CN k DE2910 FFDE00|IN h FF9933 FFFFFF 138808|JP o FFFFFF BC002D|KR o FFFFFF CD2E3A|KP h 024FA2 ED1C27 ED1C27 024FA2|MN v C4272F 015197 C4272F|KZ d 00AFCA FEC50C|UZ h 0099B5 FFFFFF 1EB53A|TM v D22630 00843D 00843D 00843D|KG d E8112D FFEF00|TJ h CC0000 FFFFFF 006600|AF v 000000 BE0000 007A36|PK v FFFFFF 01411C 01411C 01411C|IR h 239F40 FFFFFF DA0000|IQ h CE1126 FFFFFF 000000|SY h 007A3D FFFFFF 000000|JO t 000000 FFFFFF 007A3D CE1126|IL h 0038B8 FFFFFF FFFFFF 0038B8|SA d 006C35 FFFFFF|YE h CE1126 FFFFFF 000000|OM t FFFFFF DB161B 008000 DB161B|AE t 00732F FFFFFF 000000 FF0000|GE x FFFFFF FF0000|AZ h 0092BC E4002B 00AF66|AM h D90012 0033A0 F2A800|NP d DC143C 003893|BD o 006A4E F42A41|LK v FFB700 8D153A 8D153A|MM h FECB00 34B233 EA2839|TH h A51931 FFFFFF 2D2A4A FFFFFF A51931|LA h CE1126 002868 002868 CE1126|VN d DA251D FFFF00|KH h 032EA1 E00025 E00025 032EA1|MY k CC0001 FFFFFF CC0001 FFFFFF 010066|ID h FF0000 FFFFFF|PH t 0038A8 CE1126 FFFFFF|TW k FE0000 000095|MA d C1272D 006233|DZ v 006233 FFFFFF|TN d E70013 FFFFFF|LY h E70013 000000 000000 239E46|EG h CE1126 FFFFFF 000000|SD t D21034 FFFFFF 000000 007229|SS t 000000 DA121A 078930 0F47AF|ET h 078930 FCDD09 DA121A|ER t 12AD2B 4189DD EA0437|SO d 4189DD FFFFFF|KE h 000000 BB0000 006600|UG h 000000 FCDC04 D90000 000000 FCDC04 D90000|TZ h 1EB53A FCD116 000000 FCD116 00A3DD|RW h 00A1DE 00A1DE FAD201 20603D|BI h CE1126 FFFFFF 1EB53A|CD h 007FFF CE1021 007FFF|CG v 009543 FBDE4A DC241F|GA h 009E60 FCD116 3A75C4|CM v 007A5E CE1126 FCD116|CF h 003082 FFFFFF 289728 FFCE00|TD v 002664 FECB00 C60C30|NE h E05206 FFFFFF 0DB02B|NG v 008751 FFFFFF 008751|BJ v 008751 FCD116 E8112D|TG k 006A4E FFCE00 006A4E FFCE00 006A4E D21034|GH h CE1126 FCD116 006B3F|CI v F77F00 FFFFFF 009E60|LR k BF0A30 FFFFFF BF0A30 FFFFFF BF0A30 002868|SL h 1EB53A FFFFFF 0072C6|GN v CE1126 FCD116 009460|GW t FCD116 009E49 CE1126|SN v 00853F FDEF42 E31B23|ML v 14B53A FCD116 CE1126|MR h CD2A3E 00A95C 00A95C CD2A3E|BF h EF2B2D 009E49|AO h CC092F 000000|ZM v 198A00 198A00 DE2010 000000 EF7D00|MW h 000000 CE1126 339E35|MZ t 007168 000000 FCE100 D21034|ZW h 319208 FFD200 DE2010 000000|BW h 75AADB 000000 75AADB|NA h 003580 D21034 009543|ZA t DE3831 007A4D 002395 000000|LS h 00209F FFFFFF 009543|SZ h 3E5EB9 FFD900 B10C0C FFD900 3E5EB9|MG t FC3D32 007E3A FFFFFF|US k B22234 FFFFFF B22234 FFFFFF B22234 3C3B6E|CA v D80621 FFFFFF D80621|MX v 006847 FFFFFF CE1126|GT v 4997D0 FFFFFF 4997D0|BZ h CE1126 003F87 003F87 CE1126|HN h 0073CF FFFFFF 0073CF|SV h 0F47AF FFFFFF 0F47AF|NI h 0067C6 FFFFFF 0067C6|CR h 002B7F FFFFFF CE1126 FFFFFF 002B7F|PA q FFFFFF D21034 005293 FFFFFF|CU t 002A8F FFFFFF 002A8F FFFFFF 002A8F CF142B|HT h 00209F D21034|DO q 002D62 CE1126 CE1126 002D62|CO h FCD116 FCD116 003893 CE1126|VE h FFCC00 00247D CF142B|GY t 009E49 FCD116 CE1126|SR h 377E3F FFFFFF B40A2D B40A2D FFFFFF 377E3F|EC h FFDD00 FFDD00 034EA2 ED1C24|PE v D91023 FFFFFF D91023|BR r 009C3B FFDF00 002776|BO h D52B1E F9E300 007934|PY h D52B1E FFFFFF 0038A8|CL k FFFFFF D52B1E 0039A6|AR h 74ACDF FFFFFF 74ACDF|UY h FFFFFF 0038A8 FFFFFF 0038A8 FFFFFF|AU k 012169 FFFFFF|NZ k 012169 C8102E|PG h CE1126 000000|FJ k 68BFE5 012169`;
 const FLAG_MAP = {};
 FLAG_DATA.split("|").forEach(e => { const [code, lay, ...cols] = e.trim().split(/\s+/); FLAG_MAP[code] = {lay, cols: cols.map(c => "#" + c)}; });
-
-const hexRgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const rgbHex = c => "#" + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
-const mix = (a, b, t) => { const A = hexRgb(a), B = hexRgb(b); return rgbHex(A.map((v, i) => v + (B[i] - v) * t)); };
-const lum = h => { const [r, g, b] = hexRgb(h); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
-const rgbDist = (a, b) => { const A = hexRgb(a), B = hexRgb(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
-
-// slightly muted flag colours, the colour of the second piece, and the outfits
-const PAL_CACHE = {};
-function palette(a2){
-  if(PAL_CACHE[a2]) return PAL_CACHE[a2];
-  const f = FLAG_MAP[a2] || {lay: "h", cols: ["#8a8f86", "#d9cfb5", "#5d5a52"]};
-  const cols = f.cols.map(c => mix(c, "#8b877c", .22));
-  const distinct = [...new Set(cols)];
-  // the coloured piece: the flag colour that stands out most on the mat, never a near-white one
-  let piece = distinct.filter(c => lum(c) < .8).sort((a, b) => rgbDist(b, RC.mat) - rgbDist(a, RC.mat))[0] || "#c99d63";
-  piece = mix(piece, "#8b877c", .14); // the large coloured piece is muted a little more than the small figures
-  if(rgbDist(piece, RC.mat) < 120) piece = mix(piece, "#ffffff", .32);
-  const p = {lay: f.lay, cols, distinct, piece, pieceShade: mix(piece, "#000000", .14), pieceText: lum(piece) > .55 ? RC.ink : RC.parch};
-  PAL_CACHE[a2] = p;
-  return p;
-}
-function flagPixel(p, x, y){ // colour of pixel (x, y) of the 8×5 flag
-  const c = p.cols, n = c.length, last = c[n - 1];
-  switch(p.lay){
-    case "v": return c[Math.floor(x * n / 8)];
-    case "d": return x >= 3 && x <= 4 && y >= 1 && y <= 3 ? c[1] : c[0];
-    case "x": return x === 3 || x === 4 || y === 2 ? (n > 2 && (x === 3 || y === 2) ? c[2] : c[1]) : c[0];
-    case "n": return x === 2 || y === 2 ? last : c[0];
-    case "t": { if(x <= Math.min(y, 4 - y)) return last; const s = n - 1; return c[Math.floor(y * s / 5)]; }
-    case "k": { if(x <= 2 && y <= 1) return last; const s = Math.max(1, n - 1); return c[Math.floor(y * s / 5) % s]; }
-    case "q": return c[(y < 2.5 ? 0 : 2) + (x < 4 ? 0 : 1)];
-    case "o": return x >= 3 && x <= 4 && y >= 1 && y <= 3 ? c[1] : c[0];
-    case "r": return (x >= 2 && x <= 5 && y === 2) || (x >= 3 && x <= 4 && (y === 1 || y === 3)) ? (x >= 3 && x <= 4 && y === 2 && c[2] ? c[2] : c[1]) : c[0];
-    case "s": return (x >= 3 && x <= 4 && y >= 1 && y <= 3) || (y === 2 && x >= 2 && x <= 5) ? c[1] : c[0];
-    default: return c[Math.floor(y * n / 5)];
-  }
-}
 
 // colour of the flag at (u, v), u from 0 to 1 across, v from 0 to 1 down, for a 3:2 flag
 function flagAt(p, u, v){
@@ -1165,7 +1058,7 @@ function flagAt(p, u, v){
 // the country's flag as a small SVG next to its name: chunky cells in the pixel theme, near-smooth otherwise
 function countryFlagSvg(a2){
   const f = FLAG_MAP[a2]; if(!f) return "";
-  const p = PIXEL ? palette(a2) : {lay: f.lay, cols: f.cols}, W = PIXEL ? 15 : 45, H = PIXEL ? 10 : 30;
+  const p = ({lay: f.lay, cols: f.cols}), W = (45), H = (30);
   let rects = "";
   for(let y = 0; y < H; y++){
     let x = 0;
@@ -1179,292 +1072,10 @@ function countryFlagSvg(a2){
   return `<svg class="cflag" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-hidden="true">${rects}</svg>`;
 }
 
-// low-resolution drawing surface, scaled up without smoothing
-const PX = {N: 160, cache: new Map(), cacheKey: "", time: 0, last: 0, crowd: null, walkers: [], palA2: ""};
-PX.c = document.createElement("canvas"); PX.c.width = PX.c.height = PX.N; PX.g = PX.c.getContext("2d");
-
-// a country (or one side of a cut) as crisp pixels: filled shape, ink outline, faint paper fibres, and its shadow
-function pixelSprite(c, fill, shade, side, cut){
-  const key = [fill, side, cut ? cut.A.join() + cut.B.join() : ""].join("|");
-  if(PX.cacheKey !== c.a2){ PX.cacheKey = c.a2; PX.cache.clear(); }
-  if(PX.cache.has(key)) return PX.cache.get(key);
-  const n = PX.N, work = document.createElement("canvas"); work.width = work.height = n;
-  const g = work.getContext("2d");
-  g.setTransform(n / V, 0, 0, n / V, 0, 0);
-  if(side){ halfPlane(cut.A, cut.B, side, g); g.clip(); }
-  countryPath(c, g); g.fillStyle = "#000"; g.fill("evenodd");
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  const d = g.getImageData(0, 0, n, n).data, mask = new Uint8Array(n * n);
-  for(let i = 0; i < n * n; i++) mask[i] = d[i * 4 + 3] >= 110 ? 1 : 0;
-  const img = g.createImageData(n, n), o = img.data, sh = g.createImageData(n, n), s = sh.data;
-  const F = hexRgb(fill), Sd = hexRgb(shade), K = hexRgb(RC.ink);
-  for(let y = 0; y < n; y++) for(let x = 0; x < n; x++){
-    const i = y * n + x; if(!mask[i]) continue;
-    const edge = x === 0 || y === 0 || x === n - 1 || y === n - 1 || !mask[i - 1] || !mask[i + 1] || !mask[i - n] || !mask[i + n];
-    const fibre = ((x * 73856093) ^ (y * 19349663)) % 29 === 0;
-    const col = edge ? K : fibre ? Sd : F;
-    o[i * 4] = col[0]; o[i * 4 + 1] = col[1]; o[i * 4 + 2] = col[2]; o[i * 4 + 3] = 255;
-    s[i * 4] = 6; s[i * 4 + 1] = 9; s[i * 4 + 2] = 10; s[i * 4 + 3] = 115;
-  }
-  const mk = data => { const cv2 = document.createElement("canvas"); cv2.width = cv2.height = n; cv2.getContext("2d").putImageData(data, 0, 0); return cv2; };
-  const res = {img: mk(img), shadow: mk(sh)};
-  PX.cache.set(key, res);
-  return res;
-}
 function px(g, x, y, col){ g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), 1, 1); }
-// Bresenham line; dash = [on, off] in pixels
-function pixelLine(g, x0, y0, x1, y1, col, dash){
-  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
-  const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
-  let err = dx + dy, k = 0; g.fillStyle = col;
-  for(let guard = 0; guard < 2000; guard++){
-    if(!dash || (k % (dash[0] + dash[1])) < dash[0]) g.fillRect(x0, y0, 1, 1);
-    k++;
-    if(x0 === x1 && y0 === y1) break;
-    const e2 = 2 * err;
-    if(e2 >= dy){ err += dy; x0 += sx; }
-    if(e2 <= dx){ err += dx; y0 += sy; }
-  }
-}
-// a round pin in the country's colour marks each point of the line
-function pin(g, x, y, r, col, held){
-  x = Math.round(x); y = Math.round(y);
-  for(let dy = -r - 1; dy <= r + 1; dy++) for(let dx = -r - 1; dx <= r + 1; dx++){
-    const q = Math.sqrt(dx * dx + dy * dy);
-    let c = null;
-    if(q <= r) c = (dx === -1 && dy === -1) || (r > 3 && dx === -2 && dy === -1) ? RC.parch : col;
-    else if(q <= r + .9) c = held ? RC.gold : RC.ink;
-    if(c) px(g, x + dx, y + dy, c);
-  }
-  px(g, x, y, RC.ink);
-}
-// a craft knife, drawn with its tip at the bottom-left
-const KNIFE = [
-  "..........KK", ".........KYK", "........KYYK", ".......KYYK.", "......KYOK..", ".....KYOK...",
-  "....KLLK....", "...KSSK.....", "..KSEK......", ".KSEK.......", "KEK.........", "KK.........."
-];
-const SPR_COL = {K: RC.ink, S: RC.steel, E: RC.steelHi, L: RC.steelLo, Y: RC.handle, O: RC.handleLo};
-function pixelArt(g, rows, x, y, flip, colors){
-  const map = colors ? Object.assign({}, SPR_COL, colors) : SPR_COL;
-  for(let j = 0; j < rows.length; j++) for(let i = 0; i < rows[j].length; i++){
-    const ch = rows[j][i]; if(ch === "." || !map[ch]) continue;
-    px(g, x + (flip ? rows[j].length - 1 - i : i), y + j, map[ch]);
-  }
-}
-// a little person: H hat, F skin, K eyes and shoes, S shirt, P trousers
-const WALK = [
-  ["..HHHH..", ".HHHHHH.", "..FFFF..", "..FKFF..", "..FFFF..", ".SSSSSS.", "FSSSSSSF", ".SSSSSS.", "..PPPP..", "..P..P..", ".KK..KK."],
-  ["..HHHH..", ".HHHHHH.", "..FFFF..", "..FKFF..", "..FFFF..", ".SSSSSS.", "FSSSSSSF", ".SSSSSS.", "..PPPP..", "...PP...", "...KK..."]
-];
-const CHEER = ["F.HHHH.F", "FHHHHHHF", "S.FFFF.S", "S.FKFF.S", ".SFFFFS.", ".SSSSSS.", "..SSSS..", ".SSSSSS.", "..PPPP..", "..P..P..", ".KK..KK."];
-// Two marching groups, like a demonstration: one along the bottom of the mat, one along the top, in opposite directions.
-// Three rows deep, a few flags held high and a banner carried by the front row.
-const GROUP_COLS = 6, GROUP_ROWS = 3, GROUP_W = GROUP_COLS * 6 + 3, MARCH_SPEED = 4;
-function makeGroup(x, dir, base, seed){
-  const members = [];
-  for(let r = 0; r < GROUP_ROWS; r++) for(let c = 0; c < GROUP_COLS; c++){
-    const i = r * GROUP_COLS + c, h = (i * 7 + seed * 3) % 11;
-    members.push({dx: c * 6 + (r % 2) * 3, dy: (r - (GROUP_ROWS - 1)) * 3, row: r, col: c, skin: SKINS[(i * 3 + seed) % SKINS.length],
-      ci: (i + seed) % 5, phase: h / 11, flag: r === 0 && (c === 1 || c === 4) || (r === 1 && c === 2)});
-  }
-  return {x, dir, base, members};
-}
-function initCrowd(){
-  const n = PX.N;
-  PX.groups = [makeGroup(18, 1, n - 3, 0), makeGroup(n - 70, -1, 33, 4)];
-}
-function drawGroup(g, grp, pal){
-  const t = PX.time, mood = PX.crowd && t - PX.crowd.t0 < 3.2 ? PX.crowd.kind : null, k = pal.distinct.length, flip = grp.dir < 0;
-  const x0 = Math.round(grp.x);
-  const bodies = [];
-  for(const m of grp.members){
-    const mx = flip ? x0 + GROUP_W - 8 - m.dx : x0 + m.dx;
-    const colors = {F: m.skin, H: pal.distinct[m.ci % k], S: pal.distinct[(m.ci + 1) % k], P: k > 2 ? pal.distinct[(m.ci + 2) % k] : RC.parchShade};
-    let rows = WALK[Math.floor(t * 4 + m.phase * 2) % 2], yy = grp.base + m.dy - 11;
-    if(mood === "cheer"){ rows = CHEER; yy -= Math.round(Math.abs(Math.sin((t - PX.crowd.t0) * 9 + m.phase * 6)) * 4); }
-    else if(mood === "slump"){ rows = WALK[1]; yy += 1; }
-    else if(RM) rows = WALK[0];
-    else yy -= (Math.floor(t * 4 + m.phase * 2) % 2); // a little bob in step
-    bodies.push({m, mx, yy: Math.round(yy), rows, colors});
-  }
-  // back rows first, then flags rise above everybody, then the front row and its banner
-  bodies.sort((a, b) => a.m.dy - b.m.dy);
-  const front = GROUP_ROWS - 1, wave = Math.floor(t * (mood === "cheer" ? 6 : 3)) % 2, lower = mood === "slump" ? 4 : 0;
-  for(const b of bodies) if(b.m.row !== front) pixelArt(g, b.rows, b.mx, b.yy, flip, b.colors);
-  for(const b of bodies) if(b.m.flag){
-    const hx = flip ? b.mx - 1 : b.mx + 8, top = b.yy - 9 + lower;
-    for(let j = 0; j < 16 - lower; j++) px(g, hx, top + j, RC.wood);
-    const fx0 = flip ? hx - 8 : hx + 1;
-    for(let fy = 0; fy < 5; fy++) for(let fx = 0; fx < 8; fx++){
-      const lx = flip ? 7 - fx : fx; // the hoist always sits against the pole
-      px(g, fx0 + fx, top + fy + ((lx + wave + b.m.col) % 4 === 3 ? 1 : 0), flagPixel(pal, lx, fy));
-    }
-  }
-  for(const b of bodies) if(b.m.row === front) pixelArt(g, b.rows, b.mx, b.yy, flip, b.colors);
-  // the banner, held at chest height across the front row, in the flag's colours
-  const fr = bodies.filter(b => b.m.row === front).sort((a, b) => a.mx - b.mx);
-  if(fr.length >= 5){
-    const left = fr[1].mx + 1, right = fr[4].mx + 7, top = Math.min(fr[1].yy, fr[4].yy) + 5 + (mood === "slump" ? 2 : 0), w = right - left, h = 5;
-    for(let y = 0; y < h; y++) for(let x = 0; x <= w; x++){
-      const edge = y === 0 || y === h - 1 || x === 0 || x === w;
-      px(g, left + x, top + y, edge ? RC.ink : flagPixel(pal, Math.floor(x * 8 / (w + 1)), Math.min(4, Math.floor(y * 5 / h))));
-    }
-    for(let j = 0; j < 4; j++){ px(g, left, top + h + j, RC.wood); px(g, right, top + h + j, RC.wood); }
-  }
-}
-function drawCrowd(g, pal){
-  for(const grp of PX.groups || []) drawGroup(g, grp, pal);
-}
-function crowdReact(k){
-  PX.crowd = {kind: k === "ok" || k === "missed" ? "slump" : "cheer", t0: PX.time};
-}
-function stepCrowd(now){
-  const dt = PX.last ? Math.min(.2, (now - PX.last) / 1000) : 0; PX.last = now;
-  if(RM) return;
-  PX.time += dt;
-  const stopped = PX.crowd && PX.time - PX.crowd.t0 < 3.2; // the march pauses while the crowd reacts
-  if(stopped) return;
-  const n = PX.N;
-  for(const grp of PX.groups || []){
-    grp.x += grp.dir * MARCH_SPEED * dt;
-    if(grp.dir > 0 && grp.x > n + 6) grp.x = -GROUP_W - 6;
-    if(grp.dir < 0 && grp.x < -GROUP_W - 6) grp.x = n + 6;
-  }
-}
-function startIdle(){
-  initCrowd();
-  let last = 0;
-  const loop = now => { stepCrowd(now); if(now - last > 66){ last = now; draw(); } requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
-}
-// the coloured result card follows the day's country
-function applyCountryColours(c, pal){
-  if(PX.palA2 === c.a2) return;
-  PX.palA2 = c.a2;
-  const r = document.documentElement.style;
-  r.setProperty("--pieceB", pal.piece); r.setProperty("--pieceBText", pal.pieceText);
-}
-
-function drawPixel(){
-  if(!cssSize) return;
-  const n = PX.N, g = PX.g, s = n / V, fx = S.fx, c = S.country;
-  g.clearRect(0, 0, n, n);
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-  if(!c){ ctx.imageSmoothingEnabled = false; return; }
-  const pal = palette(c.a2);
-  applyCountryColours(c, pal);
-  let labels = null;
-  const d = easeOut(fx.drop), dropY = Math.round(-(1 - d) * 16), cut = S.cut;
-  g.globalAlpha = Math.min(1, fx.drop * 2.5);
-  if(!cut || fx.split === 0){
-    const sp = pixelSprite(c, RC.parch, RC.parchShade, 0);
-    g.drawImage(sp.shadow, 2, 3); g.drawImage(sp.img, 0, dropY);
-    g.globalAlpha = 1;
-    drawCrowd(g, pal);
-    if(cut){ // the knife runs along the line, leaving a score behind it
-      const seg = lineInBox(cut.A, cut.B);
-      if(seg){
-        const t = easeInOut(fx.blade), P0 = [seg[0][0] * s, seg[0][1] * s], P1 = [seg[1][0] * s, seg[1][1] * s];
-        const P = [P0[0] + (P1[0] - P0[0]) * t, P0[1] + (P1[1] - P0[1]) * t], flip = P1[0] < P0[0];
-        pixelLine(g, P0[0], P0[1], P[0], P[1], RC.ink);
-        pixelArt(g, KNIFE, Math.round(P[0]) - (flip ? 11 : 0), Math.round(P[1]) - 11, flip);
-      }
-    } else if(S.pending){
-      const pd = S.pending, B = pd.B && Math.hypot(pd.B[0] - pd.A[0], pd.B[1] - pd.A[1]) > 4 ? pd.B : null;
-      if(B){
-        const seg = lineInBox(pd.A, B);
-        if(seg) pixelLine(g, seg[0][0] * s, seg[0][1] * s, seg[1][0] * s, seg[1][1] * s, RC.line, [2, 2]);
-        pixelLine(g, pd.A[0] * s, pd.A[1] * s, B[0] * s, B[1] * s, RC.gold);
-      }
-      if(pd.adjust){
-        const held = new Set([...S.grabs.values()].map(q => q.h)), all = held.has("line");
-        pin(g, pd.A[0] * s, pd.A[1] * s, 5, pal.piece, all || held.has("A")); pin(g, pd.B[0] * s, pd.B[1] * s, 5, pal.piece, all || held.has("B"));
-      } else { pin(g, pd.A[0] * s, pd.A[1] * s, 3, pal.piece); if(B) pin(g, B[0] * s, B[1] * s, 3, pal.piece); }
-    }
-  } else {
-    // the two pieces step apart, a few pixels each, along the normal of the cut
-    const gap = Math.round(4 * easeBack(fx.split));
-    const ux = cut.B[0] - cut.A[0], uy = cut.B[1] - cut.A[1], L = Math.hypot(ux, uy), nx = -uy / L, ny = ux / L;
-    const seg = lineInBox(cut.A, cut.B);
-    if(seg && !S.only) pixelLine(g, seg[0][0] * s, seg[0][1] * s, seg[1][0] * s, seg[1][1] * s, "rgba(6,9,10,.55)");
-    for(const [sign, fill, shade] of [[1, RC.parch, RC.parchShade], [-1, pal.piece, pal.pieceShade]]){
-      if(S.gone[sign] || (S.only && S.only !== sign)) continue;
-      const sp = pixelSprite(c, fill, shade, sign, cut), ox = Math.round(nx * gap * sign), oy = Math.round(ny * gap * sign);
-      g.drawImage(sp.shadow, ox + 2, oy + 3); g.drawImage(sp.img, ox, oy);
-    }
-    labels = {nx, ny, gap};
-    g.globalAlpha = 1;
-    if(!S.only) drawCrowd(g, pal);
-  }
-  g.globalAlpha = 1;
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(PX.c, 0, 0, cv.width, cv.height);
-  // measurements: large light figures on dark tags, edged with the colour of their piece
-  if(labels && fx.label > 0) drawIdeal(fx.label);
-  if(labels && fx.label > 0 && !S.only){
-    const z = cssSize / V, size = Math.round(Math.max(18, Math.min(26, cssSize * .045)));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    for(const [sign, share, ce, edge] of [[1, cut.pos, cut.cA, RC.parch], [-1, cut.neg, cut.cB, pal.piece]]){
-      if(!ce || S.gone[sign]) continue;
-      const off = labels.gap * V / n;
-      let x = (ce[0] + labels.nx * off * sign) * z, y = (ce[1] + labels.ny * off * sign) * z;
-      const txt = pct(share); ctx.font = `800 ${size}px Archivo, 'Helvetica Neue', Arial, sans-serif`; // plain figures: pixel 8s and 6s are hard to read
-      const w = Math.ceil(ctx.measureText(txt).width) + 22, h = size + 14;
-      x = Math.round(Math.min(Math.max(x, w / 2 + 8), cssSize - w / 2 - 8)); y = Math.round(Math.min(Math.max(y, h / 2 + 8), cssSize - h / 2 - 8));
-      const pop = fx.label < 1 ? Math.round((1 - easeBack(fx.label)) * 6) : 0, left = x - w / 2, top = y - h / 2 + pop;
-      ctx.globalAlpha = clamp01(fx.label * 2);
-      ctx.fillStyle = "rgba(6,9,10,.55)"; ctx.fillRect(left + 4, top + 4, w, h);
-      ctx.fillStyle = edge; ctx.fillRect(left - 3, top - 3, w + 6, h + 6);
-      ctx.fillStyle = RC.ink; ctx.fillRect(left, top, w, h);
-      ctx.fillStyle = RC.parch; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, top + h / 2 + 1);
-      ctx.globalAlpha = 1;
-    }
-  }
-}
 
 /* ---------- 8-bit sounds ---------- */
-const NOTE = s => 440 * Math.pow(2, s / 12); // semitones from A4
-function chip(sfx, t, f, dur, o = {}){
-  const ac = sfx.ac, osc = ac.createOscillator(), g = ac.createGain();
-  osc.type = o.type || "square"; osc.frequency.setValueAtTime(f, t);
-  if(o.slide) osc.frequency.exponentialRampToValueAtTime(f * o.slide, t + dur);
-  const peak = o.gain || .05;
-  g.gain.setValueAtTime(peak, t); g.gain.setValueAtTime(peak, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  osc.connect(g); g.connect(sfx.out); osc.start(t); osc.stop(t + dur + .02);
-}
-function chipTick(sfx, second){
-  chip(sfx, sfx.ac.currentTime + .005, second ? 1320 : 880, .045, {gain: .045});
-}
-function chipCut(sfx){
-  const t = sfx.ac.currentTime + .015;
-  // the knife runs through the paper: a rising zip, then the two pieces settle
-  const bp = sfx.filter("bandpass", 1400, 1.6);
-  bp.frequency.setValueAtTime(1400, t); bp.frequency.exponentialRampToValueAtTime(5200, t + .26);
-  sfx.noise(t, .3, .45, .02, [bp]);
-  chip(sfx, t, 440, .26, {gain: .022, slide: 2});
-  const t2 = t + .3;
-  sfx.noise(t2, .1, .3, .004, [sfx.filter("lowpass", 900)]);
-  chip(sfx, t2, 150, .12, {type: "triangle", gain: .22, slide: .5});
-}
-function chipVerdict(sfx, k, delay){
-  const t = sfx.ac.currentTime + delay;
-  const seq = (notes, o) => { let at = t; for(const [s, d] of notes){ if(s !== null) chip(sfx, at, NOTE(s), d * .92, o); at += d; } return at; };
-  if(k === "perfect"){ // a short victory jingle
-    seq([[3, .08], [7, .08], [10, .08], [15, .08], [null, .06], [10, .1], [15, .5]], {gain: .045});
-    seq([[-21, .32], [null, .06], [-14, .1], [-9, .5]], {type: "triangle", gain: .12});
-    for(let i = 0; i < 6; i++) chip(sfx, t + .5 + i * .06, NOTE(27 + (i % 2) * 4), .05, {gain: .018});
-  } else if(k === "excellent"){
-    for(let i = 0; i < 6; i++) sfx.noise(t + i * .045, .035, .2, .002, [sfx.filter("highpass", 1800)]); // drum roll
-    seq([[null, .27], [-2, .1], [2, .1], [5, .35]], {gain: .045});
-  } else if(k === "good"){
-    seq([[3, .1], [10, .2]], {gain: .04});
-  } else if(k === "ok"){
-    seq([[-5, .14], [-5, .2]], {type: "triangle", gain: .12});
-  } else {
-    seq([[-2, .22], [-3, .22], [-4, .22]], {gain: .035});
-    chip(sfx, t + .66, NOTE(-5), .6, {gain: .035, slide: .9});
-  }
-}
+ // semitones from A4
 
 /* ---------- "Adventure" theme: an old chart on the explorer's desk, a red route, a map torn in two ---------- */
 const AC = {
@@ -1779,12 +1390,12 @@ function setupAdventure(){
     `<path d="M22 7l3.2 15H18.8z" fill="#a3241b"/><path d="M22 37l-3.2-15h6.4z" fill="var(--print)"/><circle cx="22" cy="22" r="2" fill="var(--brass)"/>`;
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { AD.key = ""; draw(); });
 }
-if(ADV) setupAdventure();
+setupAdventure();
 
 /* ---------- seasons and holidays: a decoration layer that changes through the year ---------- */
 // first day of the Lunar New Year
 const DECOR_LUNAR = {2026: "02-17", 2027: "02-06", 2028: "01-26", 2029: "02-13", 2030: "02-03", 2031: "01-23", 2032: "02-11", 2033: "01-31", 2034: "02-19", 2035: "02-08"};
-const DECOR_IDS = ["winter", "spring", "summer", "autumn", "winterfest", "newyear", "lunar", "valentine", "aprilfools", "musicday", "halloween"];
+
 function decorSouth(){ // seasons are reversed below the equator: guessed from the time zone
   try{ const z = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
     return /^(Australia|Antarctica|Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Noumea|Efate)|America\/(Argentina|Santiago|Sao_Paulo|Montevideo|Asuncion|Punta_Arenas)|Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Maseru|Mbabane|Lusaka|Blantyre)|Indian\/(Mauritius|Reunion|Antananarivo))/.test(z);
@@ -1822,7 +1433,7 @@ const DP = {
 };
 // colours toned to the version: aged ink for the Adventure chart, unchanged elsewhere
 function decorTone(c){
-  if(!ADV) return c;
+
   const a = parseInt(c.slice(1), 16), b = [0x8b, 0x6a, 0x3e], k = .24;
   return "#" + [16, 8, 0].map((s, i) => Math.round(((a >> s) & 255) * (1 - k) + b[i] * k).toString(16).padStart(2, "0")).join("");
 }
@@ -1830,7 +1441,7 @@ const DC = {id: null, on: true, parts: [], cv: null, g: null, W: 0, H: 0, sc: 1,
 const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 
 function spawn(kind, fresh){
-  const P = DP[DC.id], W = DC.W, H = DC.H, big = PIXEL ? 1.35 : 1, p = {kind, t: 0, ph: rnd(0, 6.28), col: decorTone(pick(PIXEL && P.pixelCols ? P.pixelCols : P.cols))};
+  const P = DP[DC.id], W = DC.W, H = DC.H, big = (1), p = {kind, t: 0, ph: rnd(0, 6.28), col: decorTone(pick((P.cols)))};
   const top = () => fresh ? rnd(-H * .05, H) : rnd(-60, -10), bottom = () => fresh ? rnd(0, H * 1.05) : H + rnd(10, 60);
   switch(kind){
     case "flake": Object.assign(p, {x: rnd(0, W), y: top(), r: rnd(1.2, 3.8) * big, vy: rnd(16, 46), sw: rnd(8, 26), f: rnd(.3, .9)}); break;
@@ -1858,8 +1469,8 @@ function decorParticles(){
 }
 // one burst of a firework: sparks flying out from a point and falling
 function burst(){
-  const P = DP.newyear, x = rnd(DC.W * .12, DC.W * .88), y = rnd(DC.H * .08, DC.H * .38), col = decorTone(pick(P.cols)), n = PIXEL ? 22 : 34;
-  for(let i = 0; i < n; i++){ const a = i / n * 6.283 + rnd(-.1, .1), s = rnd(70, 150); DC.parts.push({kind: "spark", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: rnd(1, 1.6), col, r: PIXEL ? 2.6 : 1.8}); }
+  const P = DP.newyear, x = rnd(DC.W * .12, DC.W * .88), y = rnd(DC.H * .08, DC.H * .38), col = decorTone(pick(P.cols)), n = (34);
+  for(let i = 0; i < n; i++){ const a = i / n * 6.283 + rnd(-.1, .1), s = rnd(70, 150); DC.parts.push({kind: "spark", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: rnd(1, 1.6), col, r: (1.8)}); }
 }
 
 /* drawing: the same shapes for every version; the Pixel version draws them small and blows them up */
@@ -1869,7 +1480,7 @@ function drawPart(g, p, dt){
   const k = p.kind;
   if(k === "flake"){
     g.fillStyle = p.col; g.globalAlpha = .85;
-    if(p.r < 3 || PIXEL){ g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); }
+    if((p.r < 3)){ g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); }
     else { g.strokeStyle = p.col; g.lineWidth = .9; g.beginPath(); for(let i = 0; i < 6; i++){ const a = i * Math.PI / 3 + p.ph, c = Math.cos(a), s = Math.sin(a); g.moveTo(p.x, p.y); g.lineTo(p.x + c * p.r * 1.6, p.y + s * p.r * 1.6); } g.stroke(); }
   } else if(k === "petal" || k === "blossom"){
     g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, .55 + .45 * Math.abs(Math.sin(p.t * 1.6 + p.ph))); g.fillStyle = p.col;
@@ -1878,7 +1489,7 @@ function drawPart(g, p, dt){
     g.restore();
   } else if(k === "leaf"){
     g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(.6 + .4 * Math.abs(Math.cos(p.t * 1.2 + p.ph)), 1); g.fillStyle = p.col; leafPath(g, p.r); g.fill();
-    if(!PIXEL){ g.strokeStyle = "rgba(60,30,10,.35)"; g.lineWidth = .8; g.beginPath(); g.moveTo(0, -p.r * .8); g.lineTo(0, p.r * 1.15); g.stroke(); }
+    g.strokeStyle = "rgba(60,30,10,.35)"; g.lineWidth = .8; g.beginPath(); g.moveTo(0, -p.r * .8); g.lineTo(0, p.r * 1.15); g.stroke();
     g.restore();
   } else if(k === "confetti"){
     g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.t * p.f * 3 + p.ph)); g.fillStyle = p.col; g.fillRect(-p.r * .5, -p.r, p.r, p.r * 2); g.restore();
@@ -1898,9 +1509,9 @@ function drawPart(g, p, dt){
     if(k === "mote") a = Math.sin(Math.min(1, p.t / p.life) * Math.PI) * (.6 + .4 * Math.sin(p.t * 5 + p.ph));
     if(k === "spark") a = 1 - p.t / p.life;
     g.globalAlpha = Math.max(0, a); g.fillStyle = p.col;
-    if(!PIXEL){ g.shadowColor = p.col; g.shadowBlur = p.r * 4; }
+    g.shadowColor = p.col; g.shadowBlur = p.r * 4;
     g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); g.shadowBlur = 0;
-    if(k === "spark" && !PIXEL){ g.strokeStyle = p.col; g.lineWidth = p.r * .8; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .05, p.y - p.vy * .05); g.stroke(); }
+    if((k === "spark")){ g.strokeStyle = p.col; g.lineWidth = p.r * .8; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .05, p.y - p.vy * .05); g.stroke(); }
   } else if(k === "sparkle"){
     const a = Math.sin(Math.min(1, p.t / p.life) * Math.PI), r = p.r * (.5 + .5 * a);
     g.globalAlpha = a; g.fillStyle = p.col; g.beginPath();
@@ -1909,7 +1520,7 @@ function drawPart(g, p, dt){
     const r = p.r; g.save(); g.translate(p.x, p.y); g.scale(p.dir, 1); g.rotate(Math.sin(p.t * p.f * 3 + p.ph) * .08);
     const wag = Math.sin(p.t * 9 + p.ph) * r * .22;
     g.fillStyle = p.col; g.beginPath(); g.moveTo(r, 0); g.quadraticCurveTo(r * .2, -r * .62, -r * .55, -r * .05); g.lineTo(-r * 1.05, -r * .45 + wag); g.lineTo(-r * .95, wag * .4); g.lineTo(-r * 1.05, r * .45 + wag); g.lineTo(-r * .55, r * .05); g.quadraticCurveTo(r * .2, r * .62, r, 0); g.fill();
-    if(!PIXEL){ g.strokeStyle = "rgba(255,255,255,.75)"; g.setLineDash([2.5, 2.5]); g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
+    g.strokeStyle = "rgba(255,255,255,.75)"; g.setLineDash([2.5, 2.5]); g.lineWidth = 1; g.stroke(); g.setLineDash([]);
     g.fillStyle = "#1c1a18"; g.beginPath(); g.arc(r * .55, -r * .1, Math.max(1.2, r * .08), 0, 6.283); g.fill();
     g.restore();
   } else if(k === "bat"){
@@ -1925,7 +1536,7 @@ function drawPart(g, p, dt){
     g.moveTo(r * .22, 0); g.ellipse(0, 0, r * .22, r * .3, 0, 0, 6.283);
     g.moveTo(-r * .17, -r * .2); g.lineTo(-r * .12, -r * .46); g.lineTo(-r * .03, -r * .26); g.lineTo(r * .03, -r * .26); g.lineTo(r * .12, -r * .46); g.lineTo(r * .17, -r * .2); g.closePath();
     g.fill();
-    if(ADV){ g.strokeStyle = "rgba(255,206,150,.5)"; g.lineWidth = 1; g.stroke(); }
+    g.strokeStyle = "rgba(255,206,150,.5)"; g.lineWidth = 1; g.stroke();
     g.restore();
   } else if(k === "butterfly"){
     const r = p.r, fl = .25 + .75 * Math.abs(Math.sin(p.t * 11 + p.ph)); g.save(); g.translate(p.x, p.y); g.rotate(p.head + Math.PI / 2);
@@ -1964,19 +1575,14 @@ function decorFrame(now){
     drawPart(g, p, dt); keep.push(p);
   }
   DC.parts = keep;
-  if(PIXEL) crisp(g, DC.cv);
+
   DC.raf = requestAnimationFrame(decorFrame);
 }
-// Pixel version: no soft edges, a pixel is there or not
-function crisp(g, cv){
-  const im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
-  for(let i = 3; i < d.length; i += 4) if(d[i]) d[i] = d[i] > 96 ? 255 : 0;
-  g.putImageData(im, 0, 0);
-}
+
 function decorResize(){
   if(!DC.cv) return;
   DC.W = innerWidth; DC.H = innerHeight;
-  const r = PIXEL ? 1 / 3 : Math.min(2, window.devicePixelRatio || 1);
+  const r = (Math.min(2, window.devicePixelRatio || 1));
   DC.cv.width = Math.max(1, Math.round(DC.W * r)); DC.cv.height = Math.max(1, Math.round(DC.H * r)); DC.sc = r;
   decorParticles(); decorOrnament();
 }
@@ -2070,12 +1676,9 @@ function decorOrnament(){
   if(!svg){ if(box) box.remove(); return; }
   if(!box){ box = document.createElement("div"); box.className = "ornament"; box.setAttribute("aria-hidden", "true"); st.appendChild(box); }
   const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>`;
-  if(!PIXEL){ box.innerHTML = full; return; }
+  box.innerHTML = full; return;
   // Pixel version: the ornament drawn on a coarse grid and blown up
-  const n = 120, c = document.createElement("canvas"); c.width = c.height = n; box.innerHTML = ""; box.appendChild(c);
-  const img = new Image();
-  img.onload = () => { const g = c.getContext("2d"); g.drawImage(img, 0, 0, n, n); crisp(g, c); };
-  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(full);
+
 }
 
 /* the badge next to the title: shows the decoration of the day, and turns it on or off */
@@ -2107,13 +1710,7 @@ function decorYear(){ const d = new Date(); return d.getMonth() === 11 ? d.getFu
 function decorBadge(){
   const b = $("seasonBtn"); if(!b) return;
   const svg = `<svg viewBox="0 0 24 24" aria-hidden="true">${decorIcon(DC.id)}</svg>`;
-  if(!PIXEL){ b.innerHTML = svg; }
-  else { // pixel icon: the same drawing on a 12 x 12 grid
-    const c = document.createElement("canvas"); c.width = c.height = 12; b.innerHTML = ""; b.appendChild(c);
-    const img = new Image(), col = getComputedStyle(b).color;
-    img.onload = () => { const g = c.getContext("2d"); g.drawImage(img, 0, 0, 12, 12); crisp(g, c); };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="color:${col}">${decorIcon(DC.id)}</svg>`);
-  }
+  b.innerHTML = svg;
   b.hidden = false; decorLabel();
 }
 function decorApply(){
@@ -2148,7 +1745,6 @@ const S = {world: null, source: null, mode: "daily", country: null, cut: null, p
 const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv = $("cv"), ctx = cv.getContext("2d");
 let cssSize = 0, dpr = 1;
-const COL = {paper: "#f7f4ec", kraft: "#cfa877", edge: "rgba(28,33,30,.28)", print: "#ece4ba", mat: "#174a37", shadow: "rgba(6,26,18,.55)"};
 
 function dailyA2(idx){
   const n = ORDER.length;
@@ -2205,27 +1801,9 @@ const SFX = {
   cut(){
     if(this.muted) return;
     const ac = this.ready(); if(!ac) return;
-    if(PIXEL){ try{ chipCut(this); }catch(e){} return; }
-    if(ADV){ try{ advCut(this); }catch(e){} return; }
-    try{
-      const t = ac.currentTime + .015;
-      // the slice: a hiss that rises in pitch as the blade travels (matches the 280 ms blade stroke)
-      const bp = this.filter("bandpass", 1500, 1.4);
-      bp.frequency.setValueAtTime(1500, t); bp.frequency.exponentialRampToValueAtTime(6800, t + .27);
-      this.noise(t, .33, .9, .025, [bp, this.filter("highpass", 800)]);
-      // paper fibres giving way along the cut
-      for(let i = 0; i < 9; i++){
-        const ti = t + .02 + i * .028 + Math.random() * .012;
-        this.noise(ti, .012 + Math.random() * .01, .18 + Math.random() * .2, .002, [this.filter("highpass", 2500 + Math.random() * 3000)]);
-      }
-      // the two pieces settling on the mat
-      const t2 = t + .3;
-      this.noise(t2, .16, .3, .01, [this.filter("lowpass", 900), this.filter("highpass", 120)]);
-      const o = ac.createOscillator(), og = ac.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(150, t2); o.frequency.exponentialRampToValueAtTime(70, t2 + .12);
-      og.gain.setValueAtTime(.0001, t2); og.gain.exponentialRampToValueAtTime(.35, t2 + .008); og.gain.exponentialRampToValueAtTime(.0001, t2 + .14);
-      o.connect(og); og.connect(this.out); o.start(t2); o.stop(t2 + .16);
-    }catch(e){}
+
+    try{ advCut(this); }catch(e){} return;
+
   },
   // one pitched voice: oscillator partials -> envelope (-> optional low-pass) -> output
   tone(t, f, dur, o = {}){
@@ -2247,42 +1825,17 @@ const SFX = {
   tick(second){
     if(this.muted) return;
     const ac = this.ready(); if(!ac) return;
-    if(PIXEL){ try{ chipTick(this, second); }catch(e){} return; }
-    if(ADV){ try{ advTick(this, second); }catch(e){} return; }
-    try{
-      const t = ac.currentTime + .005;
-      this.noise(t, .03, .4, .002, [this.filter("bandpass", second ? 4300 : 3000, 2.2)]);
-      this.tone(t, second ? 1568 : 1175, .08, {gain: .11, attack: .002, partials: [[1, 1], [2.5, .35]], ring: .3});
-    }catch(e){}
+
+    try{ advTick(this, second); }catch(e){} return;
+
   },
   // a sound for each verdict, played as the verdict appears
   verdict(k, delay = .78){
     if(this.muted) return;
     const ac = this.ready(); if(!ac) return;
-    if(PIXEL){ try{ chipVerdict(this, k, delay); }catch(e){} return; }
-    if(ADV){ try{ advVerdict(this, k, delay); }catch(e){} return; }
-    try{
-      const t = ac.currentTime + delay, N = s => 440 * Math.pow(2, s / 12); // semitones from A4
-      const marimba = {partials: [[1, 1], [4, .3]], ring: .22};
-      const bell = {partials: [[1, 1], [2.76, .45], [5.4, .22], [8.93, .1]], ring: .55};
-      if(k === "perfect"){ // full major arpeggio, a held bell chord and a sprinkle of sparkles
-        [3, 7, 10, 15].forEach((s, i) => this.tone(t + i * .07, N(s), .45, {...marimba, gain: .2}));
-        [15, 19, 22].forEach(s => this.tone(t + .3, N(s), 1.6, {...bell, gain: .09, attack: .004}));
-        for(let i = 0; i < 9; i++) this.tone(t + .32 + i * .07 + Math.random() * .03, N(27 + [0, 4, 7, 12][i % 4]), .35, {...bell, gain: .035});
-      } else if(k === "excellent"){ // bright three-note rise
-        [3, 7, 10].forEach((s, i) => this.tone(t + i * .09, N(s), i === 2 ? .8 : .4, {...marimba, gain: .2}));
-        this.tone(t + .18, N(22), .9, {...bell, gain: .05});
-      } else if(k === "good"){ // a friendly fourth, up
-        this.tone(t, N(-2), .35, {...marimba, gain: .19});
-        this.tone(t + .12, N(3), .55, {...marimba, gain: .19});
-      } else if(k === "ok"){ // a soft, unresolved step: almost
-        this.tone(t, N(-9), .3, {type: "triangle", gain: .17, lp: 1400});
-        this.tone(t + .17, N(-7), .45, {type: "triangle", gain: .15, lp: 1200});
-      } else { // sad trombone: three falling notes, the last one sagging with vibrato
-        [-14, -15, -16].forEach((s, i) => this.tone(t + i * .3, N(s), .28, {type: "sawtooth", gain: .1, attack: .03, lp: 1100}));
-        this.tone(t + .9, N(-17), 1.05, {type: "sawtooth", gain: .11, attack: .04, lp: 1000, vib: 5.5, bend: .93});
-      }
-    }catch(e){}
+
+    try{ advVerdict(this, k, delay); }catch(e){} return;
+
   },
   // the medal landing on the table: two small metal clicks (none for a miss)
   clink(k, delay){
@@ -2307,14 +1860,7 @@ $("soundBtn").onclick = () => { SFX.setMuted(!SFX.muted); toast(L(SFX.muted ? "m
 SFX.setMuted(SFX.muted);
 
 /* ---------- drawing ---------- */
-function buildRulers(){
-  let h = "";
-  for(let i = 1; i < 10; i++){
-    h += `<span class="ruler" style="left:calc(${i * 10}% + 3px);top:3px">${i}</span>`;
-    h += `<span class="ruler" style="top:calc(${i * 10}% + 2px);left:4px">${i}</span>`;
-  }
-  $("rulers").innerHTML = h;
-}
+
 function resize(){
   const r = $("stage").getBoundingClientRect(); cssSize = r.width; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   cv.width = Math.round(cssSize * dpr); cv.height = Math.round(cssSize * dpr); draw();
@@ -2338,121 +1884,16 @@ function halfPlane(A, B, sign, g = ctx){
   g.beginPath(); g.moveTo(A[0] - dx * k, A[1] - dy * k); g.lineTo(A[0] + dx * k, A[1] + dy * k);
   g.lineTo(A[0] + dx * k + nx * k, A[1] + dy * k + ny * k); g.lineTo(A[0] - dx * k + nx * k, A[1] - dy * k + ny * k); g.closePath();
 }
-// One sheet of paper (shadow, paper, hairline edge), rendered once per country, colour and canvas size,
-// then reused for every animation frame: blurred shadows are the expensive part on phones.
-const SPR = {key: "", map: new Map()};
-function sprite(c, fill, lift){
-  const key = c.a2 + "|" + cv.width;
-  if(SPR.key !== key){ SPR.key = key; SPR.map.clear(); }
-  let s = SPR.map.get(fill + lift);
-  if(!s){
-    s = document.createElement("canvas"); s.width = cv.width; s.height = cv.height;
-    const g = s.getContext("2d"), kk = cssSize / V * dpr;
-    g.setTransform(kk, 0, 0, kk, 0, 0); g.lineJoin = "round";
-    g.shadowColor = COL.shadow; g.shadowBlur = (5 + 16 * lift) * dpr; g.shadowOffsetX = (1.5 + 5 * lift) * dpr; g.shadowOffsetY = (3 + 10 * lift) * dpr;
-    countryPath(c, g); g.fillStyle = fill; g.fill("evenodd");
-    g.shadowColor = "transparent"; g.lineWidth = 1 / (cssSize / V); g.strokeStyle = COL.edge; countryPath(c, g); g.stroke();
-    SPR.map.set(fill + lift, s);
-  }
-  return s;
-}
-function paper(c, fill, lift){ ctx.drawImage(sprite(c, fill, lift), 0, 0, V, V); }
-// an adjustable point on a phone: a large ring to grab, filled while being dragged
-function handle(P, z, active){
-  ctx.fillStyle = active ? "rgba(236,228,186,.35)" : "rgba(236,228,186,.16)";
-  ctx.beginPath(); ctx.arc(P[0], P[1], 24 / z, 0, 7); ctx.fill();
-  ctx.lineWidth = 2 / z; ctx.strokeStyle = COL.print; ctx.stroke();
-  ctx.fillStyle = "#fffdf2"; ctx.beginPath(); ctx.arc(P[0], P[1], 5 / z, 0, 7); ctx.fill();
-}
-function marker(P, z){
-  const r = 9 / z;
-  ctx.lineWidth = 1.6 / z; ctx.strokeStyle = COL.print; ctx.fillStyle = "rgba(23,74,55,.55)";
-  ctx.beginPath(); ctx.arc(P[0], P[1], r, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(P[0] - r * 1.7, P[1]); ctx.lineTo(P[0] - r * .45, P[1]); ctx.moveTo(P[0] + r * .45, P[1]); ctx.lineTo(P[0] + r * 1.7, P[1]);
-  ctx.moveTo(P[0], P[1] - r * 1.7); ctx.lineTo(P[0], P[1] - r * .45); ctx.moveTo(P[0], P[1] + r * .45); ctx.lineTo(P[0], P[1] + r * 1.7); ctx.stroke();
-}
+
 function syncBar(){
   const bar = $("cutBar"), cut = $("cutBtn"), hb = !S.pending, hc = !(S.pending && S.pending.adjust);
   if(bar.hidden !== hb) bar.hidden = hb; if(cut.hidden !== hc) cut.hidden = hc;
 }
 function draw(){
   syncBar();
-  if(PIXEL){ drawPixel(); return; }
-  if(ADV){ drawAdventure(); return; }
-  if(!cssSize) return;
-  const z = cssSize / V, k = z * dpr, fx = S.fx;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-  const c = S.country; if(!c) return;
-  ctx.setTransform(k, 0, 0, k, 0, 0); ctx.lineJoin = "round"; ctx.lineCap = "round";
 
-  // the sheet is laid down on the mat
-  const d = easeOut(fx.drop), lift = 1 - d;
-  ctx.globalAlpha = Math.min(1, fx.drop * 2.2);
-  ctx.translate(V / 2, V / 2); ctx.scale(1 + .035 * lift, 1 + .035 * lift); ctx.rotate(-.025 * lift); ctx.translate(-V / 2, -V / 2);
+  drawAdventure(); return;
 
-  const cut = S.cut;
-  if(!cut || fx.split === 0){
-    paper(c, COL.paper, 0);
-    ctx.globalAlpha = 1;
-    if(cut){ // blade travelling along the line
-      const seg = lineInBox(cut.A, cut.B); if(seg){
-        const t = easeInOut(fx.blade), P = seg[0], Q = [seg[0][0] + (seg[1][0] - seg[0][0]) * t, seg[0][1] + (seg[1][1] - seg[0][1]) * t];
-        ctx.save(); ctx.shadowColor = "rgba(255,250,225,.9)"; ctx.shadowBlur = 10 * dpr;
-        ctx.strokeStyle = "#fffdf2"; ctx.lineWidth = 2.4 / z; ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(Q[0], Q[1]); ctx.stroke(); ctx.restore();
-        ctx.fillStyle = "#fffdf2"; ctx.beginPath(); ctx.arc(Q[0], Q[1], 4 / z, 0, 7); ctx.fill();
-      }
-    } else if(S.pending){
-      const pd = S.pending, B = pd.B && Math.hypot(pd.B[0] - pd.A[0], pd.B[1] - pd.A[1]) > 4 ? pd.B : null;
-      if(B){ const seg = lineInBox(pd.A, B); if(seg){
-        ctx.setLineDash([9 / z, 7 / z]); ctx.lineWidth = 2 / z; ctx.strokeStyle = COL.print;
-        ctx.beginPath(); ctx.moveTo(seg[0][0], seg[0][1]); ctx.lineTo(seg[1][0], seg[1][1]); ctx.stroke(); ctx.setLineDash([]);
-        ctx.lineWidth = 2.4 / z; ctx.strokeStyle = "#fffdf2"; ctx.beginPath(); ctx.moveTo(pd.A[0], pd.A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
-      } }
-      if(pd.adjust){
-        const held = new Set([...S.grabs.values()].map(g => g.h)), line = held.has("line");
-        handle(pd.A, z, line || held.has("A")); handle(pd.B, z, line || held.has("B"));
-      } else { marker(pd.A, z); if(B) marker(B, z); }
-    }
-    return;
-  }
-
-  // the two pieces slide apart, each turning slightly around its own centre
-  const s = easeBack(fx.split), gap = 15 * s;
-  const ux = cut.B[0] - cut.A[0], uy = cut.B[1] - cut.A[1], L = Math.hypot(ux, uy), nx = -uy / L, ny = ux / L;
-  const seg = lineInBox(cut.A, cut.B);
-  if(seg && !S.only){ // the score left in the mat
-    ctx.globalAlpha = .5; ctx.lineWidth = 1.6 / z; ctx.strokeStyle = "rgba(6,26,18,.7)";
-    ctx.beginPath(); ctx.moveTo(seg[0][0], seg[0][1]); ctx.lineTo(seg[1][0], seg[1][1]); ctx.stroke();
-    ctx.lineWidth = .8 / z; ctx.strokeStyle = COL.print; ctx.globalAlpha = .35;
-    ctx.beginPath(); ctx.moveTo(seg[0][0] + .9 / z, seg[0][1] + .9 / z); ctx.lineTo(seg[1][0] + .9 / z, seg[1][1] + .9 / z); ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
-  const pieces = [[1, COL.paper, cut.cA, -1], [-1, COL.kraft, cut.cB, 1]];
-  for(const [sign, fill, ce, turn] of pieces){
-    if(!ce || S.gone[sign] || (S.only && S.only !== sign)) continue;
-    ctx.save();
-    ctx.translate(nx * gap * sign, ny * gap * sign);
-    ctx.translate(ce[0], ce[1]); ctx.rotate(turn * .022 * s); ctx.translate(-ce[0], -ce[1]);
-    halfPlane(cut.A, cut.B, sign); ctx.clip();
-    paper(c, fill, .25);
-    ctx.restore();
-  }
-  // measurements, stamped on each piece
-  const lt = fx.label; if(lt <= 0 || S.only) return;
-  drawIdeal(lt);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  for(const [sign, share, ce] of [[1, cut.pos, cut.cA], [-1, cut.neg, cut.cB]]){
-    if(!ce || S.gone[sign]) continue;
-    let x = (ce[0] + nx * gap * sign) * z, y = (ce[1] + ny * gap * sign) * z;
-    const txt = pct(share); ctx.font = "800 17px Archivo, 'Helvetica Neue', sans-serif";
-    const w = ctx.measureText(txt).width + 20, h = 28;
-    x = Math.min(Math.max(x, w / 2 + 8), cssSize - w / 2 - 8); y = Math.min(Math.max(y, h / 2 + 8), cssSize - h / 2 - 8);
-    const sc = easeBack(lt) * .25 + .75;
-    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(sign * -.03); ctx.globalAlpha = clamp01(lt * 2);
-    ctx.fillStyle = COL.mat; roundRect(-w / 2, -h / 2, w, h, 3); ctx.fill();
-    ctx.fillStyle = COL.print; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, 0, 1);
-    ctx.restore();
-  }
 }
 function roundRect(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
@@ -2586,7 +2027,7 @@ $("cutBtn").onclick = () => { const pd = S.pending; if(pd && pd.B) tryCommit(pd.
 /* ---------- throwing the pieces: once cut, a piece can be dragged off the map and flung across the page ---------- */
 const FL = {bodies: [], raf: 0, last: 0};
 // gap between the two pieces once they have stepped apart, in virtual units, for each theme
-const pieceGap = () => PIXEL ? 4 * V / PX.N : ADV ? 16 : 15;
+const pieceGap = () => ((16));
 function inCountry(c, P){
   let inside = false;
   for(const poly of c.polys) for(const r of poly) for(let i = 0, j = r.length - 1; i < r.length; j = i++){
@@ -3092,19 +2533,19 @@ function drawIdeal(t){
   const seg = lineInBox(c.ideal[0], c.ideal[1]); if(!seg) return;
   const z = cssSize / V, P = [seg[0][0] * z, seg[0][1] * z], Q = [seg[1][0] * z, seg[1][1] * z], e = easeOut(clamp01(t * 1.2));
   const R = [P[0] + (Q[0] - P[0]) * e, P[1] + (Q[1] - P[1]) * e];
-  const col = PIXEL ? RC.gold : ADV ? "#1f4e6b" : "#fffdf2", halo = PIXEL ? "#101314" : ADV ? "rgba(239,226,194,.85)" : "rgba(10,40,28,.55)";
-  ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = clamp01(t * 2); ctx.lineCap = PIXEL ? "butt" : "round";
-  ctx.setLineDash(PIXEL ? [6, 6] : [8, 6]);
-  for(const [w, s] of [[PIXEL ? 6 : 4.6, halo], [PIXEL ? 3 : 2.2, col]]){ ctx.lineWidth = w; ctx.strokeStyle = s; ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(R[0], R[1]); ctx.stroke(); }
+  const col = (("#1f4e6b")), halo = (("rgba(239,226,194,.85)"));
+  ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = clamp01(t * 2); ctx.lineCap = ("round");
+  ctx.setLineDash(([8, 6]));
+  for(const [w, s] of [[(4.6), halo], [(2.2), col]]){ ctx.lineWidth = w; ctx.strokeStyle = s; ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(R[0], R[1]); ctx.stroke(); }
   ctx.setLineDash([]);
   if(e > .3){ // a small "50 / 50" tag near where the line enters the map
     const k = .1, x = P[0] + (Q[0] - P[0]) * k, y = P[1] + (Q[1] - P[1]) * k, txt = "50 / 50";
-    ctx.font = ADV ? `15px "Special Elite", "Courier New", monospace` : PIXEL ? `800 14px Archivo, Arial, sans-serif` : `800 13px Archivo, "Helvetica Neue", Arial, sans-serif`;
+    ctx.font = (`15px "Special Elite", "Courier New", monospace`);
     const w = ctx.measureText(txt).width + 14, h = 22, bx = Math.min(Math.max(x - w / 2, 4), cssSize - w - 4), by = Math.min(Math.max(y - h / 2, 4), cssSize - h - 4);
     ctx.globalAlpha = clamp01((e - .3) * 3);
-    if(PIXEL){ ctx.fillStyle = "#101314"; ctx.fillRect(bx + 3, by + 3, w, h); }
-    ctx.fillStyle = col; if(PIXEL) ctx.fillRect(bx, by, w, h); else { roundRect(bx, by, w, h, 3); ctx.fill(); }
-    ctx.fillStyle = PIXEL ? RC.ink : ADV ? "#efe2c2" : "#174a37"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, bx + w / 2, by + h / 2 + 1);
+
+    ctx.fillStyle = col; roundRect(bx, by, w, h, 3); ctx.fill();
+    ctx.fillStyle = (("#efe2c2")); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, bx + w / 2, by + h / 2 + 1);
   }
   ctx.restore();
 }
@@ -3114,13 +2555,11 @@ function commitCut(A, B, r){
   if(S.mode === "daily"){
     const rec = dailyRecords(); rec[todayIndex()] = {a2: S.country.a2, pos: r.pos, gap, line: [A, B]}; store.set("daily", rec);
   }
-  SFX.cut(); SFX.verdict(tier(gap).k, ADV ? 1.3 : undefined); SFX.clink(tier(gap).k, ADV ? 1.62 : 1.1);
-  if(PIXEL) setTimeout(() => crowdReact(tier(gap).k), 800);
-  if(ADV) play([{key: "blade", delay: 0, dur: 760}, {key: "split", delay: 790, dur: 640}, {key: "label", delay: 1180, dur: 380}]); // the plane crosses the map, then the map tears
-  else play([{key: "blade", delay: 0, dur: 280}, {key: "split", delay: 300, dur: 620}, {key: "label", delay: 700, dur: 360}]);
+  SFX.cut(); SFX.verdict(tier(gap).k, (1.3)); SFX.clink(tier(gap).k, (1.62));
+
+  play([{key: "blade", delay: 0, dur: 760}, {key: "split", delay: 790, dur: 640}, {key: "label", delay: 1180, dur: 380}]);
   showResult();
 }
-
 
 /* ---------- medals: trophy, gold, silver, bronze (a miss gets none) ---------- */
 const METAL = {perfect: ["#f3d36b", "#d9a92e", "#8f6a12"], excellent: ["#f3d36b", "#d9a92e", "#8f6a12"],
@@ -3133,63 +2572,33 @@ function starPath(cx, cy, R, r){
   return d + "Z";
 }
 const TROPHY = "M11 7h18v6c0 7-4 12-9 12s-9-5-9-12zM11 9H6.5c0 6 2.5 9 6 9.5M29 9h4.5c0 6-2.5 9-6 9.5M17.5 25h5l1 7h-7zM13 32h14v5H13zM10.5 37h19v5h-19z";
-// pixel version: the same shapes sampled on a coarse grid
-function pixelMedal(k, ribbon){
-  const [hi, mid, lo] = METAL[k], N = [20, 26], cell = 2, out = [];
-  const put = (x, y, c) => out.push(`<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}" fill="${c}"/>`);
-  if(k === "perfect"){
-    const rows = ["....KKKKKKKKKK....", "...KHHHHMMMMMMK...", ".KKKHHMMMMMMMMKKK.", "K..KHMMMMMMMMLK..K", "K..KHMMMMMMMMLK..K", ".K.KMMMMMMMMMLK.K.", "..KKMMMMMMMMLLKK..", "....KMMMMMMLLK....", ".....KMMMMLLK.....", "......KKMLKK......", ".......KMLK.......", ".......KMLK.......", "......KMMLLK......", ".....KKKKKKKK.....", ".....KHMMMMLK.....", "....KKKKKKKKKK....", "....KMMMMMMLLK....", "....KKKKKKKKKK...."];
-    rows.forEach((r, y) => [...r].forEach((ch, x) => { if(ch !== ".") put(x + 1, y + 4, ch === "K" ? "#1a1816" : ch === "H" ? hi : ch === "M" ? mid : lo); }));
-  } else {
-    for(let y = 0; y < N[1]; y++) for(let x = 0; x < N[0]; x++){
-      const X = x + .5, Y = y + .5;
-      const strap = (X > 3 + Y * .28 && X < 8 + Y * .28 && Y < 13) || (X < 17 - Y * .28 && X > 12 - Y * .28 && Y < 13);
-      const d = Math.hypot(X - 10, Y - 17.5);
-      if(d < 7.6){ const star = Math.abs(X - 10) + Math.abs(Y - 17.5) * .9 < 3.2 || (Math.abs(Y - 16.8) < .9 && Math.abs(X - 10) < 3.6);
-        put(x, y, d > 6.6 ? "#1a1816" : star ? hi : (X + Y < 24 ? mid : lo)); }
-      else if(strap) put(x, y, (Math.floor(X - Y * .28) % 4 < 2) ? ribbon[0] : ribbon[1]);
-    }
-  }
-  return `<svg viewBox="0 0 ${N[0] * cell + 4} ${N[1] * cell + 4}" shape-rendering="crispEdges" aria-hidden="true">${out.join("")}</svg>`;
-}
+
 // no medal: a consolation in the style of each version (a plaster, a broken heart, a cracked compass)
 function consolationSvg(){
-  if(PIXEL){
-    const rows = ["..KKK...KKK..", ".KRRRK.KRRRK.", "KRHRRRKRRRRRK", "KRHRRK.KRRRRK", "KRRRK.KRRRRRK", ".KRRRK.KRRRK.", "..KRK.KRRRK..", "...KK.KRRK...", "....K.KRK....", ".......KK....", "............."];
-    const col = {K: "#1a1816", R: "#c9524a", H: "#f0a39a"}, out = [];
-    rows.forEach((r, y) => [...r].forEach((ch, x) => { if(ch !== ".") out.push(`<rect x="${x * 3}" y="${y * 3 + 8}" width="3" height="3" fill="${col[ch]}"/>`); }));
-    return `<svg viewBox="0 0 40 47" shape-rendering="crispEdges" aria-hidden="true">${out.join("")}</svg>`;
-  }
-  if(ADV){
-    const id = "c" + (++medalUid);
+
+  const id = "c" + (++medalUid);
     return `<svg viewBox="0 0 40 47" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e6c878"/><stop offset=".6" stop-color="#b48a3c"/><stop offset="1" stop-color="#6e4f1c"/></radialGradient></defs>` +
       `<rect x="17" y="6" width="6" height="6" rx="2" fill="url(#${id})" stroke="#5a3f15"/><circle cx="20" cy="27" r="15.5" fill="url(#${id})" stroke="#5a3f15" stroke-width="1.4"/>` +
       `<circle cx="20" cy="27" r="11.5" fill="#efe2c2" stroke="#5a3f15" stroke-width=".8"/><circle cx="20" cy="27" r="9.5" fill="none" stroke="#7a5427" stroke-width=".5" stroke-dasharray=".6 1.6"/>` +
       `<path d="M20 27l-3.2-8.5 3.2 1.5 3.2-1.5z" fill="#a3241b" transform="rotate(118 20 27)"/><path d="M20 27l-3.2 8.5 3.2-1.5 3.2 1.5z" fill="#3b2a1a" transform="rotate(118 20 27)"/><circle cx="20" cy="27" r="1.4" fill="#5a3f15"/>` +
       `<path d="M10.5 20.5l4.5 3.4-1.2 3.3 5.6 2.6-1.6 3.8 5 3.6" fill="none" stroke="#2a1c12" stroke-width=".9" stroke-linejoin="round"/><path d="M13.8 27.2l-3.6 1.4M17.2 33.6l-2.8 2.8" fill="none" stroke="#2a1c12" stroke-width=".6"/></svg>`;
-  }
-  return `<svg viewBox="0 0 40 47" aria-hidden="true"><g transform="rotate(-38 20 24)"><rect x="2" y="17" width="36" height="14" rx="7" fill="#e3b48a" stroke="#9c6a43" stroke-width="1.2"/>` +
-    `<rect x="13.5" y="18.6" width="13" height="10.8" rx="2" fill="#f4e1c6"/><g fill="#b98458">` +
-    [6, 9.5, 30.5, 34].map(x => `<circle cx="${x}" cy="21.8" r=".9"/><circle cx="${x}" cy="26.2" r=".9"/>`).join("") + `</g></g></svg>`;
+
 }
 function medalSvg(k){
   if(k === "missed") return consolationSvg();
   if(!METAL[k]) return "";
   const [hi, mid, lo] = METAL[k], id = "m" + (++medalUid);
-  if(PIXEL){
-    const pal = S.country ? palette(S.country.a2) : null, cols = pal ? pal.distinct : ["#2c4a4b", "#ece4cf"];
-    return pixelMedal(k, [cols[0], cols[1] || "#ece4cf"]);
-  }
-  const adv = ADV, rib = adv ? ["#a3241b", "#e7d6ae", "#6f1610"] : ["#1f5c45", "#ece4ba", "#123a2b"];
-  const fill = adv ? `url(#${id})` : mid;
-  const grad = adv ? `<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient></defs>` : "";
+
+  const rib = (["#a3241b", "#e7d6ae", "#6f1610"]);
+  const fill = (`url(#${id})`);
+  const grad = (`<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient></defs>`);
   if(k === "perfect") return `<svg viewBox="0 0 40 46" aria-hidden="true">${grad}<path d="${TROPHY}" fill="${fill}" stroke="${lo}" stroke-width="1.6" stroke-linejoin="round"/>` +
-    `<path d="${starPath(20, 14.5, 4.6, 2)}" fill="${hi}"/>${adv ? `<path d="M13 10q1 7 5 10" fill="none" stroke="${hi}" stroke-width="1.2" opacity=".7"/>` : ""}</svg>`;
+    `<path d="${starPath(20, 14.5, 4.6, 2)}" fill="${hi}"/>${(`<path d="M13 10q1 7 5 10" fill="none" stroke="${hi}" stroke-width="1.2" opacity=".7"/>`)}</svg>`;
   const ribbon = `<path d="M7 0h10l6 24h-10z" fill="${rib[0]}"/><path d="M33 0H23l-6 24h10z" fill="${rib[0]}"/>` +
     `<path d="M10.5 0h3l6 24h-3zM29.5 0h-3l-6 24h3z" fill="${rib[1]}" opacity=".85"/><path d="M13 24h14" stroke="${rib[2]}" stroke-width="1.5"/>`;
   const disc = `<circle cx="20" cy="34" r="12" fill="${fill}" stroke="${lo}" stroke-width="1.6"/>` +
-    `<circle cx="20" cy="34" r="9" fill="none" stroke="${adv ? lo : hi}" stroke-width="${adv ? .8 : 1.1}"${adv ? ' stroke-dasharray="1 1.4"' : ""}/>` +
-    `<path d="${starPath(20, 34.4, 5.4, 2.3)}" fill="${adv ? lo : hi}"${adv ? ' opacity=".75"' : ""}/>`;
+    `<circle cx="20" cy="34" r="9" fill="none" stroke="${(lo)}" stroke-width="${(.8)}"${(' stroke-dasharray="1 1.4"')}/>` +
+    `<path d="${starPath(20, 34.4, 5.4, 2.3)}" fill="${(lo)}"${(' opacity=".75"')}/>`;
   return `<svg viewBox="0 0 40 47" aria-hidden="true">${grad}${ribbon}${disc}</svg>`;
 }
 const TIER_EMOJI = {perfect: "🏆", excellent: "🥇", good: "🥈", ok: "🥉", missed: "🫠"};
@@ -3350,9 +2759,8 @@ $("langMenu").addEventListener("keydown", e => {
 document.addEventListener("click", e => { if(!$("langMenu").hidden && !e.target.closest(".langwrap")) toggleLangMenu(false); });
 
 /* ---------- boot ---------- */
-if(PIXEL) startIdle();
+
 applyLanguage(store.get("lang", "en"));
-buildRulers();
 try{ decorInit(); }catch(e){ console.warn(e); }
 new ResizeObserver(() => { resize(); moveBar(); }).observe($("stage"));
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(moveBar);
